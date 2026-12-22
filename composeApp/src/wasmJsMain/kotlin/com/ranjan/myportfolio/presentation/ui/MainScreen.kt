@@ -6,26 +6,19 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.ranjan.myportfolio.UserData
-import com.ranjan.myportfolio.data.models.NavigationSection
+import com.ranjan.myportfolio.domain.models.NavigationSection
 import com.ranjan.myportfolio.presentation.components.cards.ExperienceCard
 import com.ranjan.myportfolio.presentation.components.common.SectionTitle
 import com.ranjan.myportfolio.presentation.components.sections.*
 import com.ranjan.myportfolio.presentation.design.DesignSystem
+import com.ranjan.myportfolio.presentation.mappers.toSocialMediaPlatforms
 import myportfolio.composeapp.generated.resources.Res
-import myportfolio.composeapp.generated.resources.section_experience_line1
-import myportfolio.composeapp.generated.resources.section_experience_line2
-import myportfolio.composeapp.generated.resources.section_tools_line1
-import myportfolio.composeapp.generated.resources.section_tools_line2
-import myportfolio.composeapp.generated.resources.tools_ai
-import myportfolio.composeapp.generated.resources.tools_backend
-import myportfolio.composeapp.generated.resources.tools_databases
-import myportfolio.composeapp.generated.resources.tools_development
-import myportfolio.composeapp.generated.resources.tools_languages
-import myportfolio.composeapp.generated.resources.tools_mobile
-import myportfolio.composeapp.generated.resources.tools_version_control
+import myportfolio.composeapp.generated.resources.experience_badge
+import myportfolio.composeapp.generated.resources.section_experience
+import myportfolio.composeapp.generated.resources.section_tools
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -35,8 +28,13 @@ fun MainContent(
     onDownloadResume: () -> Unit = {},
     modifier: Modifier = Modifier,
     isLargeScreen: Boolean,
+    showEmbeddedProfile: Boolean = !isLargeScreen,
     scrollState: LazyListState = rememberLazyListState()
 ) {
+    val socialPlatforms = remember(portfolioState.contactInfo) {
+        portfolioState.contactInfo.toSocialMediaPlatforms()
+    }
+
     LazyColumn(
         state = scrollState,
         modifier = modifier
@@ -44,18 +42,19 @@ fun MainContent(
             .widthIn(max = DesignSystem.Layout.contentMaxWidth)
             .padding(horizontal = if (isLargeScreen) DesignSystem.Spacing.xxl else DesignSystem.Spacing.lg),
         contentPadding = PaddingValues(vertical = DesignSystem.Spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (isLargeScreen.not()) item {
+        if (showEmbeddedProfile) item {
             ProfileUi(
                 profile = portfolioState.profile,
-                mediaPlatforms = portfolioState.mediaPlatforms,
+                mediaPlatforms = socialPlatforms,
                 modifier = Modifier,
                 onPlatformClick = onClick,
                 onDownloadResume = onDownloadResume,
             )
         }
+
         item(key = NavigationSection.ABOUT) {
             AboutSection(
                 profile = portfolioState.profile,
@@ -65,59 +64,13 @@ fun MainContent(
 
         item(NavigationSection.SKILLS) {
             SectionTitle(
-                line1 = stringResource(Res.string.section_tools_line1),
-                line2 = stringResource(Res.string.section_tools_line2),
+                title = stringResource(Res.string.section_tools),
                 isLargeScreen = isLargeScreen
             )
         }
 
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_ai),
-                tools = UserData.AI_TOOLS,
-            )
-        }
-
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_development),
-                tools = UserData.DEVELOPMENT_TOOLS,
-            )
-        }
-
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_version_control),
-                tools = UserData.VERSION_CONTROL,
-            )
-        }
-
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_databases),
-                tools = UserData.DATABASES,
-            )
-        }
-
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_backend),
-                tools = UserData.BACKEND,
-            )
-        }
-
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_mobile),
-                tools = UserData.MOBILE,
-            )
-        }
-
-        item {
-            ToolsSection(
-                title = stringResource(Res.string.tools_languages),
-                tools = UserData.LANGUAGES,
-            )
+        items(portfolioState.skillGroups) { group ->
+            ToolsSection(skillGroup = group)
         }
 
         item(NavigationSection.PROJECTS) {
@@ -130,20 +83,21 @@ fun MainContent(
 
         item(NavigationSection.EXPERIENCE) {
             SectionTitle(
-                line1 = stringResource(Res.string.section_experience_line1),
-                line2 = stringResource(Res.string.section_experience_line2),
+                title = stringResource(Res.string.section_experience),
+                badge = stringResource(Res.string.experience_badge),
                 isLargeScreen = isLargeScreen
             )
         }
 
-        items(portfolioState.experience) {
-            ExperienceCard(experience = it)
+        items(portfolioState.experience) { experience ->
+            ExperienceCard(experience = experience)
         }
 
         item(NavigationSection.ARTICLES) {
             ArticlesSection(
                 articlesState = portfolioState.articlesState,
                 onClick = onClick,
+                isLargeScreen = isLargeScreen
             )
         }
 

@@ -2,56 +2,69 @@ package com.ranjan.myportfolio.presentation.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ranjan.myportfolio.UserData
-import com.ranjan.myportfolio.data.models.ContactInfo
-import com.ranjan.myportfolio.domain.repository.PortfolioRepository
-import com.ranjan.myportfolio.navigation.NavigationManager
-import compose.icons.SimpleIcons
-import compose.icons.simpleicons.Github
-import compose.icons.simpleicons.Linkedin
-import compose.icons.simpleicons.Medium
-import compose.icons.simpleicons.Twitter
-import kotlinx.collections.immutable.PersistentList
+import com.ranjan.myportfolio.domain.models.NavigationSection
+import com.ranjan.myportfolio.domain.navigation.NavigationManager
+import com.ranjan.myportfolio.domain.usecase.GetArticlesUseCase
+import com.ranjan.myportfolio.domain.usecase.GetPortfolioOverviewUseCase
+import com.ranjan.myportfolio.domain.usecase.GetResumeDocumentUseCase
 import kotlinx.collections.immutable.toPersistentList
-import kotlinx.coroutines.async
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * ViewModel following MVI (Model-View-Intent) architecture
- * Handles all user intents and updates the single source of truth state
- * Separates domain state (data) from UI state (navigation, theme, etc.)
+ * ViewModel following Clean Architecture + MVI.
+ * Depends only on domain use cases and abstractions.
  */
 class PortfolioViewModel(
-    private val repository: PortfolioRepository,
+    private val getPortfolioOverviewUseCase: GetPortfolioOverviewUseCase,
+    private val getArticlesUseCase: GetArticlesUseCase,
+    private val getResumeDocumentUseCase: GetResumeDocumentUseCase,
     private val navigationManager: NavigationManager
 ) : ViewModel() {
 
-    private val initialContactInfo = repository.getContactInfo()
+    private val initialOverview = getPortfolioOverviewUseCase()
+    private val initialSection = navigationManager.getCurrentSection()
 
     private val _uiState = MutableStateFlow(
         PortfolioUiState(
             portfolioState = PortfolioState(
-                profile = repository.getProfile(),
-                mediaPlatforms = buildSocialMediaPlatforms(initialContactInfo),
-                projects = UserData.PROJECTS,
+                profile = initialOverview.profile,
+                skillGroups = initialOverview.skillGroups.toPersistentList(),
+                projects = initialOverview.projects.toPersistentList(),
                 articlesState = ArticlesState.Success(
-                    UserData.FEATURED_ARTICLES,
-                    initialContactInfo.medium
+                    initialOverview.featuredArticles.toPersistentList(),
+                    initialOverview.contactInfo.medium
                 ),
-                education = repository.getEducation(),
-                contactInfo = initialContactInfo,
-                experience = repository.getExperience(),
+                education = initialOverview.education.toPersistentList(),
+                contactInfo = initialOverview.contactInfo,
+                experience = initialOverview.experience.toPersistentList(),
+                navigationSections = initialOverview.navigationSections.toPersistentList()
             ),
+            selectedSection = initialSection,
             isLoading = false
         )
     )
     val uiState: StateFlow<PortfolioUiState> = _uiState.asStateFlow()
 
-    private val _events = MutableSharedFlow<UiEvent>()
+    private val _events = MutableSharedFlow<UiEvent>(extraBufferCapacity = 4)
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
     init {
+        navigationManager.setupNavigationListener { section ->
+            _uiState.update { it.copy(selectedSection = section) }
+            viewModelScope.launch {
+                _events.emit(UiEvent.ScrollToSection(section))
+            }
+        }
+        if (initialSection != NavigationSection.ABOUT) {
+            _events.tryEmit(UiEvent.ScrollToSection(initialSection))
+        }
         handleIntent(PortfolioIntent.LoadPortfolioData)
     }
 
@@ -66,53 +79,42 @@ class PortfolioViewModel(
             is PortfolioIntent.RefreshData -> refreshData()
             is PortfolioIntent.ClearError -> clearError()
             is PortfolioIntent.ToggleDarkMode -> toggleDarkMode()
+            is PortfolioIntent.ToggleSidebar -> toggleSidebar()
+            is PortfolioIntent.SetSidebarCollapsed -> setSidebarCollapsed(intent.collapsed)
+            is PortfolioIntent.SelectSection -> selectSection(intent.section)
+            is PortfolioIntent.OnVisibleSectionChanged -> onVisibleSectionChanged(intent.section)
         }
     }
 
     private fun loadPortfolioData() {
-        // Launch static data loading and live Medium RSS fetch concurrently without blocking initial render
         viewModelScope.launch {
-            val skillsDeferred = async { repository.getSkills() }
-            val projectsDeferred = async { repository.getProjects() }
-            val contactInfoDeferred = async { repository.getContactInfo() }
-            val articlesDeferred = async { repository.getArticles() }
+            val overview = getPortfolioOverviewUseCase()
+            val mediumUrl = overview.contactInfo.medium
 
-            try {
-                val skills = skillsDeferred.await()
-                val projects = projectsDeferred.await()
-                val contactInfo = contactInfoDeferred.await()
-                val socialMediaPlatforms = buildSocialMediaPlatforms(contactInfo)
-
-                _uiState.update {
-                    it.copy(
-                        portfolioState = it.portfolioState.copy(
-                            mediaPlatforms = socialMediaPlatforms,
-                            skills = skills.toPersistentList(),
-                            projects = projects,
-                            contactInfo = contactInfo,
-                        ),
-                        isLoading = false,
-                        error = null
-                    )
-                }
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(
-                        isLoading = false,
-                        error = "Failed to load portfolio data: ${e.message}"
-                    )
-                }
+            _uiState.update {
+                it.copy(
+                    portfolioState = it.portfolioState.copy(
+                        profile = overview.profile,
+                        skillGroups = overview.skillGroups.toPersistentList(),
+                        projects = overview.projects.toPersistentList(),
+                        education = overview.education.toPersistentList(),
+                        contactInfo = overview.contactInfo,
+                        experience = overview.experience.toPersistentList(),
+                        navigationSections = overview.navigationSections.toPersistentList()
+                    ),
+                    isLoading = false,
+                    error = null
+                )
             }
 
-            val mediumUrl = _uiState.value.portfolioState.contactInfo.medium
-            articlesDeferred.await()
+            getArticlesUseCase()
                 .onSuccess { articles ->
                     if (articles.isNotEmpty()) {
                         _uiState.update {
                             it.copy(
                                 portfolioState = it.portfolioState.copy(
                                     articlesState = ArticlesState.Success(
-                                        articles.take(4).toPersistentList(),
+                                        articles.toPersistentList(),
                                         mediumUrl
                                     )
                                 )
@@ -121,13 +123,15 @@ class PortfolioViewModel(
                     }
                 }
                 .onFailure {
-                    // Keep pre-populated featured articles visible if network feed fails
                     _uiState.update { state ->
                         val currentArticles = state.portfolioState.articlesState
                         val nextState = if (currentArticles is ArticlesState.Success) {
                             currentArticles
                         } else {
-                            ArticlesState.Success(UserData.FEATURED_ARTICLES, mediumUrl)
+                            ArticlesState.Success(
+                                overview.featuredArticles.toPersistentList(),
+                                mediumUrl
+                            )
                         }
                         state.copy(
                             portfolioState = state.portfolioState.copy(articlesState = nextState)
@@ -137,42 +141,31 @@ class PortfolioViewModel(
         }
     }
 
-    private fun buildSocialMediaPlatforms(contactInfo: ContactInfo): PersistentList<SocialMediaPlatform> =
-        buildList {
-            add(
-                SocialMediaPlatform(
-                    icon = SimpleIcons.Linkedin,
-                    label = "LinkedIn",
-                    url = contactInfo.linkedin
-                )
-            )
-            add(
-                SocialMediaPlatform(
-                    icon = SimpleIcons.Medium,
-                    label = "Medium",
-                    url = contactInfo.medium
-                )
-            )
-            contactInfo.twitter?.let { twitterUrl ->
-                add(
-                    SocialMediaPlatform(
-                        icon = SimpleIcons.Twitter,
-                        label = "Twitter",
-                        url = twitterUrl
-                    )
-                )
-            }
-            add(
-                SocialMediaPlatform(
-                    icon = SimpleIcons.Github,
-                    label = "GitHub",
-                    url = contactInfo.github
-                )
-            )
-        }.toPersistentList()
+    private fun selectSection(section: NavigationSection) {
+        _uiState.update { it.copy(selectedSection = section) }
+        viewModelScope.launch {
+            _events.emit(UiEvent.ScrollToSection(section))
+        }
+    }
+
+    private fun onVisibleSectionChanged(section: NavigationSection) {
+        _uiState.update { current ->
+            if (current.selectedSection == section) current else current.copy(selectedSection = section)
+        }
+    }
 
     private fun toggleDarkMode() {
         _uiState.update { it.copy(isDarkMode = !it.isDarkMode) }
+    }
+
+    private fun toggleSidebar() {
+        _uiState.update { it.copy(isSidebarCollapsed = !it.isSidebarCollapsed) }
+    }
+
+    private fun setSidebarCollapsed(collapsed: Boolean) {
+        _uiState.update { current ->
+            if (current.isSidebarCollapsed == collapsed) current else current.copy(isSidebarCollapsed = collapsed)
+        }
     }
 
     private fun refreshData() {
@@ -192,8 +185,9 @@ class PortfolioViewModel(
     }
 
     fun downloadResume() {
+        val resume = getResumeDocumentUseCase()
         viewModelScope.launch {
-            _events.emit(UiEvent.DownloadResume(UserData.RESUME_FILE, UserData.RESUME_FILE))
+            _events.emit(UiEvent.DownloadResume(resume.url, resume.fileName))
         }
     }
 }

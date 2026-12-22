@@ -19,7 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ranjan.myportfolio.presentation.components.LoadingScreen
 import com.ranjan.myportfolio.presentation.components.cards.ArticleCard
-import com.ranjan.myportfolio.presentation.components.common.SectionTitleBody
+import com.ranjan.myportfolio.presentation.components.common.SectionTitle
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import com.ranjan.myportfolio.presentation.ui.ArticlesState
 import compose.icons.FeatherIcons
@@ -27,6 +27,7 @@ import compose.icons.SimpleIcons
 import compose.icons.feathericons.ExternalLink
 import compose.icons.simpleicons.Medium
 import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.articles_badge
 import myportfolio.composeapp.generated.resources.articles_error_more
 import myportfolio.composeapp.generated.resources.articles_view_all
 import myportfolio.composeapp.generated.resources.section_articles
@@ -36,11 +37,16 @@ import org.jetbrains.compose.resources.stringResource
 fun ArticlesSection(
     articlesState: ArticlesState,
     onClick: (String) -> Unit = {},
+    isLargeScreen: Boolean = true,
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xl)
     ) {
-        SectionTitleBody(stringResource(Res.string.section_articles))
+        SectionTitle(
+            title = stringResource(Res.string.section_articles),
+            badge = stringResource(Res.string.articles_badge),
+            isLargeScreen = isLargeScreen
+        )
 
         when (articlesState) {
             is ArticlesState.Error -> {
@@ -54,10 +60,10 @@ fun ArticlesSection(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = DesignSystem.Cards.shape,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
                     contentColor = MaterialTheme.colorScheme.onSurface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
-                    tonalElevation = DesignSystem.Elevation.sm
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+                    tonalElevation = 0.dp
                 ) {
                     LoadingScreen(modifier = Modifier.padding(vertical = 40.dp))
                 }
@@ -90,9 +96,9 @@ fun ArticlesMoreButton(
     val isHovered by interactionSource.collectIsHoveredAsState()
     val borderColor by animateColorAsState(
         targetValue = if (isHovered) {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.75f)
         } else {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+            MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
         }
     )
 
@@ -107,10 +113,10 @@ fun ArticlesMoreButton(
                 onClick = onClick
             ),
         shape = DesignSystem.Cards.shape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, borderColor),
-        tonalElevation = DesignSystem.Elevation.sm
+        tonalElevation = 0.dp
     ) {
         Row(
             modifier = Modifier.padding(horizontal = DesignSystem.Cards.padding, vertical = 18.dp),
@@ -118,10 +124,9 @@ fun ArticlesMoreButton(
             horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.md)
         ) {
             Surface(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(38.dp),
                 shape = RoundedCornerShape(10.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(

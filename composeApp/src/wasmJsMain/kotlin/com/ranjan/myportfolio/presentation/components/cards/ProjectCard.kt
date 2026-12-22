@@ -19,7 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ranjan.myportfolio.data.models.Project
+import com.ranjan.myportfolio.domain.models.Project
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.ExternalLink
@@ -48,9 +48,9 @@ fun ProjectCard(
 
     val borderColor by animateColorAsState(
         targetValue = when {
-            hasLink && isHovered -> MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
-            isHovered -> MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
-            else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
+            hasLink && isHovered -> MaterialTheme.colorScheme.primary.copy(alpha = 0.75f)
+            isHovered -> MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+            else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
         }
     )
 
@@ -94,10 +94,10 @@ fun ProjectCard(
     Surface(
         modifier = cardModifier,
         shape = DesignSystem.Cards.shape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, borderColor),
-        tonalElevation = DesignSystem.Elevation.sm
+        tonalElevation = 0.dp
     ) {
         Column(
             modifier = Modifier
@@ -112,10 +112,9 @@ fun ProjectCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        modifier = Modifier.size(42.dp),
+                        modifier = Modifier.size(40.dp),
                         shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f)
                     ) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
                             Image(
@@ -137,8 +136,7 @@ fun ProjectCard(
                     if (hasLink) {
                         Surface(
                             shape = RoundedCornerShape(999.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -162,13 +160,13 @@ fun ProjectCard(
                     } else {
                         Surface(
                             shape = RoundedCornerShape(999.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f)
                         ) {
                             Text(
                                 text = stringResource(Res.string.badge_production),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
                         }
@@ -194,16 +192,15 @@ fun ProjectCard(
                 ) {
                     project.technologies.forEach { tech ->
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                            shape = RoundedCornerShape(6.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
                         ) {
                             Text(
                                 text = tech,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
                     }

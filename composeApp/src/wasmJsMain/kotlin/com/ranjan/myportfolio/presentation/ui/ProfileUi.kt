@@ -2,19 +2,24 @@ package com.ranjan.myportfolio.presentation.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -22,11 +27,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.ranjan.myportfolio.data.models.Profile
+import androidx.compose.ui.unit.sp
+import com.ranjan.myportfolio.domain.models.Profile
 import com.ranjan.myportfolio.presentation.components.common.SocialMediaButton
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import compose.icons.FeatherIcons
@@ -34,7 +42,9 @@ import compose.icons.feathericons.Download
 import kotlinx.collections.immutable.PersistentList
 import myportfolio.composeapp.generated.resources.Res
 import myportfolio.composeapp.generated.resources.action_download_resume
+import myportfolio.composeapp.generated.resources.availability_status
 import myportfolio.composeapp.generated.resources.cd_profile_picture
+import myportfolio.composeapp.generated.resources.profile_pic
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -53,36 +63,75 @@ fun ProfileUi(
         colors = CardDefaults.cardColors(containerColor = Color.White, contentColor = Color.Black),
     ) {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 22.dp, vertical = 22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            Surface(
+                shape = RoundedCornerShape(999.dp),
+                color = Color(0xFFDCFCE7)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(7.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF16A34A))
+                    )
+                    Text(
+                        text = stringResource(Res.string.availability_status),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF166534)
+                    )
+                }
+            }
+
             Card(
-                modifier = Modifier.padding(horizontal = 48.dp, vertical = 24.dp),
-                shape = RoundedCornerShape(24.dp),
+                shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
-                elevation = CardDefaults.cardElevation(defaultElevation = DesignSystem.Cards.defaultElevationDp),
+                elevation = CardDefaults.cardElevation(defaultElevation = DesignSystem.Elevation.sm),
             ) {
                 Image(
-                    painter = painterResource(profile.profileImageRes),
+                    painter = painterResource(Res.drawable.profile_pic),
                     contentDescription = stringResource(Res.string.cd_profile_picture),
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
+                        .size(144.dp)
+                        .clip(RoundedCornerShape(18.dp))
                 )
             }
+
             Text(
-                profile.name,
-                style = MaterialTheme.typography.headlineLarge,
+                text = profile.name,
+                style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.weight(1f))
+
             Text(
-                profile.title,
-                style = MaterialTheme.typography.titleLarge,
+                text = profile.title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                color = Color(0xFF475569),
+                lineHeight = 20.sp
+            )
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 2.dp),
+                color = Color(0xFFE2E8F0)
             )
 
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
             ) {
                 mediaPlatforms.forEach { platform ->
@@ -96,7 +145,7 @@ fun ProfileUi(
                             label = platform.label,
                             url = platform.url,
                             onClick = onPlatformClick,
-                            modifier = Modifier.size(44.dp)
+                            modifier = Modifier.size(42.dp)
                         )
                     }
                 }
@@ -109,7 +158,9 @@ fun ProfileUi(
                     containerColor = Color(0xFF0969DA),
                     contentColor = Color.White
                 ),
-                modifier = Modifier.padding(bottom = 16.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp)
             ) {
                 Icon(
                     imageVector = FeatherIcons.Download,
@@ -122,7 +173,6 @@ fun ProfileUi(
                     fontWeight = FontWeight.SemiBold
                 )
             }
-            Spacer(modifier = Modifier.height(4.dp))
         }
     }
 }

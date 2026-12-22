@@ -1,167 +1,193 @@
-package com.ranjan.myportfolio
+package com.ranjan.myportfolio.data.source
 
-import com.ranjan.myportfolio.data.models.*
 import com.ranjan.myportfolio.domain.models.Article
-import kotlinx.collections.immutable.persistentListOf
-import myportfolio.composeapp.generated.resources.Res
-import myportfolio.composeapp.generated.resources.*
+import com.ranjan.myportfolio.domain.models.ContactInfo
+import com.ranjan.myportfolio.domain.models.Education
+import com.ranjan.myportfolio.domain.models.Experience
+import com.ranjan.myportfolio.domain.models.NavigationSection
+import com.ranjan.myportfolio.domain.models.PortfolioOverview
+import com.ranjan.myportfolio.domain.models.Profile
+import com.ranjan.myportfolio.domain.models.Project
+import com.ranjan.myportfolio.domain.models.ResumeDocument
+import com.ranjan.myportfolio.domain.models.SkillCategory
+import com.ranjan.myportfolio.domain.models.SkillGroup
+import com.ranjan.myportfolio.domain.models.SkillIcon
+import com.ranjan.myportfolio.domain.models.SkillItem
 
-object UserData {
-    val PROFILE = Res.drawable.profile_pic
-    const val NAME = "Prakash Ranjan"
-    const val JOB_TITLE = "Kotlin Multiplatform (KMP)\nSenior Android Developer"
-    const val ROLE = "SOFTWARE ENGINEER"
-    const val EMAIL = "prakashranjan2803@gmail.com"
-    const val CONTACT = "+91 7319886550"
-    const val LINKEDIN_USERNAME = "prakash-ranzan"
-    const val GITHUB_USERNAME = "RANZN"
-    const val MEDIUM_USERNAME = "prakash_ranjan"
-    const val GITHUB_LINK = "https://github.com/$GITHUB_USERNAME"
-    const val MEDIUM_LINK = "https://medium.com/@$MEDIUM_USERNAME"
-    const val LINKEDIN_LINK = "https://linkedin.com/in/$LINKEDIN_USERNAME"
-    const val RESUME_FILE = "Prakash_Ranjan_KMP_Resume.pdf"
+class PortfolioLocalDataSource {
 
-    const val ABOUT_DESCRIPTION =
-        "Senior Android & Kotlin Multiplatform (KMP) Developer with 5+ years of experience building scalable mobile applications and production FinTech SDKs. Specialized in Kotlin, Jetpack Compose, Compose Multiplatform (CMP), Clean Architecture, Ktor, SQLDelight, Koin, and SKIE across Android, iOS, and Desktop."
+    val mediumUsername: String = MEDIUM_USERNAME
 
-    val LANGUAGES = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Kotlin"),
-        FeaturedItem(imageResource = Res.drawable.java, title = "Java"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Swift (KMP Interop)")
+    fun getPortfolioOverview(): PortfolioOverview = PortfolioOverview(
+        profile = profile,
+        skillGroups = skillGroups,
+        projects = projects,
+        featuredArticles = featuredArticles,
+        education = education,
+        experience = experience,
+        contactInfo = contactInfo,
+        navigationSections = NavigationSection.entries
     )
 
-    val MOBILE = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.android, title = "Android"),
-        FeaturedItem(imageResource = Res.drawable.kotlinMultiplatformIcon, title = "Kotlin Multiplatform"),
-        FeaturedItem(imageResource = Res.drawable.jetpackcompose, title = "Jetpack Compose"),
-        FeaturedItem(imageResource = Res.drawable.composeMultiplatformIcon, title = "Compose Multiplatform"),
-        FeaturedItem(imageResource = Res.drawable.kotlinMultiplatformIcon, title = "SKIE")
+    fun getFeaturedArticles(): List<Article> = featuredArticles
+
+    fun getResumeDocument(): ResumeDocument = ResumeDocument(
+        url = RESUME_FILE,
+        fileName = RESUME_FILE
     )
 
-    val ARCHITECTURE = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "MVVM"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "MVI"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Clean Architecture"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Coroutines"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Flow")
+    private val profile = Profile(
+        name = "Prakash Ranjan",
+        title = "Kotlin Multiplatform (KMP)\nSenior Android Developer",
+        role = "KMP ENGINEER",
+        aboutDescription = "Senior Android & Kotlin Multiplatform (KMP) Engineer with 5+ years of experience building scalable mobile apps and security-critical FinTech payment SDKs. Proven track record modernizing legacy XML codebases to Jetpack Compose, migrating production apps to KMP & Compose Multiplatform across Android, iOS, and Desktop, and reducing app load time by 15%."
     )
 
-    val BACKEND = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.ktor, title = "Ktor (Client & Server)"),
-        FeaturedItem(imageResource = Res.drawable.firebase, title = "Firebase"),
-        FeaturedItem(imageResource = Res.drawable.auth0, title = "Auth0")
+    private val contactInfo = ContactInfo(
+        email = "prakashranjan2803@gmail.com",
+        linkedin = "https://linkedin.com/in/prakash-ranzan",
+        github = "https://github.com/RANZN",
+        phone = "+91 7319886550",
+        medium = "https://medium.com/@$MEDIUM_USERNAME"
     )
 
-    val DATABASES = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.android, title = "SQLDelight"),
-        FeaturedItem(imageResource = Res.drawable.android, title = "Room"),
-        FeaturedItem(imageResource = Res.drawable.sqlite, title = "SQLite")
-    )
-
-    val DEPENDENCY_INJECTION = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Koin"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Hilt"),
-        FeaturedItem(imageResource = Res.drawable.kotlin, title = "Dagger")
-    )
-
-    val VERSION_CONTROL = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.git, title = "Git"),
-        FeaturedItem(imageResource = Res.drawable.github, title = "GitHub"),
-        FeaturedItem(imageResource = Res.drawable.bitbucket, title = "Bitbucket")
-    )
-
-    val DEVELOPMENT_TOOLS = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.androidstudio, title = "Android Studio"),
-        FeaturedItem(imageResource = Res.drawable.intellijidea, title = "IntelliJ IDEA"),
-        FeaturedItem(imageResource = Res.drawable.postman, title = "Postman"),
-        FeaturedItem(imageResource = Res.drawable.figma, title = "Figma")
-    )
-
-    val AI_TOOLS = persistentListOf(
-        FeaturedItem(imageResource = Res.drawable.cursor, title = "Cursor", description = "AI Coding Assistant"),
-        FeaturedItem(
-            imageResource = Res.drawable.claudecode,
-            title = "Claude Code",
-            description = "AI Coding Assistant"
+    private val skillGroups: List<SkillGroup> = listOf(
+        SkillGroup(
+            category = SkillCategory.AI_TOOLS,
+            items = listOf(
+                SkillItem(icon = SkillIcon.CURSOR, title = "Cursor", description = "AI Coding Assistant"),
+                SkillItem(icon = SkillIcon.CLAUDE_CODE, title = "Claude Code", description = "AI Coding Assistant"),
+                SkillItem(icon = SkillIcon.CLAUDE, title = "Claude", description = "AI Assistant"),
+                SkillItem(icon = SkillIcon.GEMINI, title = "Gemini", description = "AI Assistant")
+            )
         ),
-        FeaturedItem(imageResource = Res.drawable.claude, title = "Claude", description = "AI Assistant"),
-        FeaturedItem(imageResource = Res.drawable.googlegemini, title = "Gemini", description = "AI Assistant")
+        SkillGroup(
+            category = SkillCategory.DEVELOPMENT_TOOLS,
+            items = listOf(
+                SkillItem(icon = SkillIcon.ANDROID_STUDIO, title = "Android Studio"),
+                SkillItem(icon = SkillIcon.INTELLIJ_IDEA, title = "IntelliJ IDEA"),
+                SkillItem(icon = SkillIcon.POSTMAN, title = "Postman"),
+                SkillItem(icon = SkillIcon.FIGMA, title = "Figma")
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.VERSION_CONTROL,
+            items = listOf(
+                SkillItem(icon = SkillIcon.GIT, title = "Git"),
+                SkillItem(icon = SkillIcon.GITHUB, title = "GitHub"),
+                SkillItem(icon = SkillIcon.BITBUCKET, title = "Bitbucket")
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.DATABASES,
+            items = listOf(
+                SkillItem(icon = SkillIcon.ANDROID, title = "SQLDelight"),
+                SkillItem(icon = SkillIcon.ANDROID, title = "Room"),
+                SkillItem(icon = SkillIcon.SQLITE, title = "SQLite")
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.BACKEND,
+            items = listOf(
+                SkillItem(icon = SkillIcon.KTOR, title = "Ktor (Client & Server)"),
+                SkillItem(icon = SkillIcon.FIREBASE, title = "Firebase"),
+                SkillItem(icon = SkillIcon.AUTH0, title = "Auth0")
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.MOBILE,
+            items = listOf(
+                SkillItem(icon = SkillIcon.ANDROID, title = "Android"),
+                SkillItem(icon = SkillIcon.KOTLIN_MULTIPLATFORM, title = "Kotlin Multiplatform"),
+                SkillItem(icon = SkillIcon.JETPACK_COMPOSE, title = "Jetpack Compose"),
+                SkillItem(icon = SkillIcon.COMPOSE_MULTIPLATFORM, title = "Compose Multiplatform"),
+                SkillItem(icon = SkillIcon.KOTLIN_MULTIPLATFORM, title = "SKIE")
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.LANGUAGES,
+            items = listOf(
+                SkillItem(icon = SkillIcon.KOTLIN, title = "Kotlin"),
+                SkillItem(icon = SkillIcon.JAVA, title = "Java"),
+                SkillItem(icon = SkillIcon.KOTLIN, title = "Swift (KMP Interop)")
+            )
+        )
     )
 
-    val PROJECTS = persistentListOf(
+    private val projects: List<Project> = listOf(
         Project(
             title = "Somiq - Cross-Platform Chat App",
             description = "Multi-platform chat application targeting Android, iOS, and Desktop from a single Kotlin codebase. Structured shared business logic, networking, and persistence in commonMain with platform bridges in androidMain, iosMain, and desktopMain, backed by a custom Ktor Server.",
             technologies = listOf("Kotlin Multiplatform", "Compose Multiplatform", "SKIE", "Ktor", "SQLDelight", "Koin", "Coroutines", "Flow"),
             link = "https://github.com/RANZN/Somiq",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "NIUM Push SDK",
             description = "Production SDK enabling partner applications to provision issued cards directly into Google Pay. Integrated and tested public SDK APIs consumed across partner apps and resolved issues from internal and third-party security research.",
             technologies = listOf("Kotlin", "Android SDK", "Google Pay", "Tokenization", "SDK Security"),
             link = "https://docs.nium.com/docs/cards/digital-wallet-tokenization/google-pay",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "Third Bridge",
             description = "Research and expert-network platform connecting investors and business leaders with industry experts. Led end-to-end XML-to-Jetpack Compose migration, Clean Architecture redesign, KMP module migration, and reduced app load time by 15%.",
             technologies = listOf("Kotlin", "Android", "Jetpack Compose", "Kotlin Multiplatform", "Clean Architecture", "MVVM", "Coroutines", "Flow"),
             link = "https://play.google.com/store/apps/details?id=com.thirdbridge.forum",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "GCash",
             description = "Mobile wallet app from Globe Fintech Innovations enabling bill payments, mobile top-ups, and money transfers for Filipino users.",
             technologies = listOf("Java", "Kotlin", "Android", "MVVM", "REST APIs"),
             link = "https://play.google.com/store/apps/details?id=com.globe.gcash.android",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "NIUM Pay",
             description = "Cross-border payments app for corporate and retail card issuance and management. Built card blocking, virtual card generation, and QR-based online/offline payments, and integrated the Google Pay SDK for tap-to-pay provisioning.",
             technologies = listOf("Kotlin", "Android", "Google Pay SDK", "MVVM", "REST APIs"),
             link = "",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "HLF FASTPAY",
             description = "Digital payments solution supporting local and international fund transfers, card services, and e-KYC onboarding.",
             technologies = listOf("Kotlin", "Android", "MVVM", "REST APIs", "e-KYC"),
             link = "",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "RingerX",
             description = "Xposed module for scheduling ringer profiles, hooking into system behaviour to automate ringer state changes. Demonstrates hands-on experience with the Xposed framework and Android internals.",
             technologies = listOf("Kotlin", "Android", "Xposed", "System Hooks"),
             link = "",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "Adoro - Social Media App",
             description = "A social app with a feed featuring like, comment, and share, real-time group chat with push notifications, local meme-template storage for quick reuse, and a referral system rewarding users with in-app credits.",
             technologies = listOf("Kotlin", "Android", "Firebase", "Real-time", "Push Notifications", "Jetpack Compose"),
             link = "",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "MyPortfolio",
             description = "Personal portfolio website built with Kotlin Multiplatform and Compose for Web, showcasing modern cross-platform development",
             technologies = listOf("Kotlin Multiplatform", "Compose Multiplatform", "WASM", "Web"),
             link = "https://github.com/RANZN/MyPortfolio",
-            imageUrl = null,
+            imageUrl = null
         ),
         Project(
             title = "SmartCents",
             description = "Personal finance management app with expense tracking and budget management using modern Android architecture",
             technologies = listOf("Kotlin", "Android", "Room", "MVVM", "Material Design", "Jetpack Compose"),
             link = "https://github.com/RANZN/SmartCents",
-            imageUrl = null,
+            imageUrl = null
         )
     )
 
-    val EDUCATION = persistentListOf(
+    private val education: List<Education> = listOf(
         Education(
             degree = "Post Graduate Diploma in Computer Applications",
             institution = "IGNOU",
@@ -177,7 +203,7 @@ object UserData {
         )
     )
 
-    val EXPERIENCE = persistentListOf(
+    private val experience: List<Experience> = listOf(
         Experience(
             company = "Evangelist Apps",
             role = "Senior Android Developer",
@@ -250,16 +276,15 @@ object UserData {
                 "MVVM",
                 "Retrofit",
                 "REST APIs",
-                "ViewModel",
+                "ViewModel"
             ),
             highlights = listOf(
                 "Built end-to-end Android applications from UI/UX implementation to REST API backend integration using Kotlin and Java."
             )
-        ),
-
+        )
     )
 
-    val FEATURED_ARTICLES = persistentListOf(
+    private val featuredArticles: List<Article> = listOf(
         Article(
             title = "Notifications in a Kotlin Multiplatform (KMP) App: A Practical Architecture Guide",
             link = "https://medium.com/@prakash_ranjan/notifications-in-a-kotlin-multiplatform-kmp-app-a-practical-architecture-guide-03854cddfd01",
@@ -289,4 +314,9 @@ object UserData {
             categories = listOf("Kotlin Multiplatform", "Compose Multiplatform", "Amper", "Build Tooling")
         )
     )
+
+    private companion object {
+        const val MEDIUM_USERNAME = "prakash_ranjan"
+        const val RESUME_FILE = "Prakash_Ranjan_KMP_Resume.pdf"
+    }
 }

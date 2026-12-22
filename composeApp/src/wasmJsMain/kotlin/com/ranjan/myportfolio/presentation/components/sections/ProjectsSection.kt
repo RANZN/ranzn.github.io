@@ -10,14 +10,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.ranjan.myportfolio.data.models.Project
+import com.ranjan.myportfolio.domain.models.Project
 import com.ranjan.myportfolio.presentation.components.cards.ProjectCard
 import com.ranjan.myportfolio.presentation.components.common.SectionTitle
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import kotlinx.collections.immutable.PersistentList
 import myportfolio.composeapp.generated.resources.Res
-import myportfolio.composeapp.generated.resources.section_projects_line1
-import myportfolio.composeapp.generated.resources.section_projects_line2
+import myportfolio.composeapp.generated.resources.projects_badge
+import myportfolio.composeapp.generated.resources.section_projects
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -30,8 +30,8 @@ fun ProjectsSection(
         verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xl)
     ) {
         SectionTitle(
-            line1 = stringResource(Res.string.section_projects_line1),
-            line2 = stringResource(Res.string.section_projects_line2),
+            title = stringResource(Res.string.section_projects),
+            badge = stringResource(Res.string.projects_badge, projects.size.toString()),
             isLargeScreen = isLargeScreen
         )
 

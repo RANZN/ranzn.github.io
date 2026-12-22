@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ranjan.myportfolio.data.models.Education
+import com.ranjan.myportfolio.domain.models.Education
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.BookOpen
@@ -33,7 +33,7 @@ fun EducationCard(education: Education) {
         targetValue = if (isHovered) {
             MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
         } else {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
+            MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
         }
     )
 
@@ -42,10 +42,10 @@ fun EducationCard(education: Education) {
             .fillMaxWidth()
             .hoverable(interactionSource = interactionSource),
         shape = DesignSystem.Cards.shape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, borderColor),
-        tonalElevation = DesignSystem.Elevation.sm
+        tonalElevation = 0.dp
     ) {
         Row(
             modifier = Modifier
@@ -58,10 +58,9 @@ fun EducationCard(education: Education) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
-                    modifier = Modifier.size(48.dp)
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f),
+                    modifier = Modifier.size(44.dp)
                 ) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -113,9 +112,8 @@ fun EducationCard(education: Education) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.tertiaryContainer,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.3f))
+                            shape = RoundedCornerShape(6.dp),
+                            color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.8f)
                         ) {
                             Text(
                                 text = stringResource(Res.string.label_gpa, education.gpa),

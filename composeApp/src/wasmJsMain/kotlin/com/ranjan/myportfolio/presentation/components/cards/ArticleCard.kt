@@ -36,9 +36,9 @@ fun ArticleCard(
     val isHovered by interactionSource.collectIsHoveredAsState()
     val borderColor by animateColorAsState(
         targetValue = if (isHovered) {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.75f)
         } else {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
+            MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
         }
     )
 
@@ -53,10 +53,10 @@ fun ArticleCard(
                 onClick = { onClick(article.link) }
             ),
         shape = DesignSystem.Cards.shape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
         contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, borderColor),
-        tonalElevation = DesignSystem.Elevation.sm
+        tonalElevation = 0.dp
     ) {
         Column(
             modifier = Modifier
@@ -78,8 +78,7 @@ fun ArticleCard(
 
                 Surface(
                     shape = RoundedCornerShape(999.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -127,16 +126,15 @@ fun ArticleCard(
                 ) {
                     article.categories.forEach { tag ->
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                            shape = RoundedCornerShape(6.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
                         ) {
                             Text(
                                 text = tag,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
                     }

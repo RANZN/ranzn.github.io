@@ -2,6 +2,7 @@
 <resources>
     <!-- App & Navigation -->
     <string name="document_title">%1$s | Kotlin Multiplatform &amp; Senior Android Developer</string>
+    <string name="nav_header_title">Navigation</string>
     <string name="nav_about">About</string>
     <string name="nav_skills">Skills</string>
     <string name="nav_experience">Experience</string>
@@ -34,8 +35,7 @@
     <string name="about_highlight_fintech">FinTech SDKs &amp; Security</string>
 
     <!-- Skills / Tools Section -->
-    <string name="section_tools_line1">PREMIUM</string>
-    <string name="section_tools_line2">TOOLS</string>
+    <string name="section_tools">Premium Tools</string>
     <string name="tools_ai">AI Tools</string>
     <string name="tools_development">Development Tools</string>
     <string name="tools_version_control">Version Control</string>
@@ -45,8 +45,8 @@
     <string name="tools_languages">Languages</string>
 
     <!-- Projects Section -->
-    <string name="section_projects_line1">RECENT</string>
-    <string name="section_projects_line2">PROJECTS</string>
+    <string name="section_projects">Recent Projects</string>
+    <string name="projects_badge">%1$s Projects</string>
     <string name="link_github">GitHub</string>
     <string name="link_play_store">Play Store</string>
     <string name="link_docs">Docs</string>
@@ -55,8 +55,8 @@
     <string name="badge_production">Production</string>
 
     <!-- Experience Section -->
-    <string name="section_experience_line1">5+ Years of</string>
-    <string name="section_experience_line2">EXPERIENCE</string>
+    <string name="section_experience">Experience</string>
+    <string name="experience_badge">5+ Years</string>
     <string name="label_present">Present</string>
     <string name="label_technologies">Technologies</string>
     <string name="label_highlights">Highlights</string>
@@ -64,6 +64,7 @@
 
     <!-- Articles Section -->
     <string name="section_articles">Articles</string>
+    <string name="articles_badge">Medium</string>
     <string name="articles_error_more">Failed to load live feed — Check All Articles on Medium</string>
     <string name="articles_view_all">Check All Articles on Medium</string>
     <string name="action_read">Read</string>
@@ -76,8 +77,8 @@
 
     <!-- Contact Section -->
     <string name="section_contact">Contact Me</string>
-    <string name="contact_headline">Let\'s work together!</string>
-    <string name="contact_subtitle">I\'m always interested in new opportunities and exciting projects. Feel free to reach out!</string>
+    <string name="contact_headline">Let's work together!</string>
+    <string name="contact_subtitle">I'm always interested in new opportunities and exciting projects. Feel free to reach out!</string>
     <string name="contact_email">Email</string>
     <string name="contact_linkedin">LinkedIn</string>
     <string name="contact_github">GitHub</string>

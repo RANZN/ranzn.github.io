@@ -1,13 +1,16 @@
 package com.ranjan.myportfolio.presentation.components.navigation
 
-import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,44 +21,47 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ranjan.myportfolio.domain.models.NavigationSection
 import com.ranjan.myportfolio.presentation.design.DesignSystem
-import com.ranjan.myportfolio.data.models.NavigationSection
-import com.ranjan.myportfolio.data.models.Profile
+import com.ranjan.myportfolio.presentation.mappers.toIconRes
+import com.ranjan.myportfolio.presentation.mappers.toTitleRes
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.ChevronLeft
 import compose.icons.feathericons.Moon
 import compose.icons.feathericons.Sun
 import myportfolio.composeapp.generated.resources.Res
 import myportfolio.composeapp.generated.resources.cd_collapse
+import myportfolio.composeapp.generated.resources.cd_dark_mode
 import myportfolio.composeapp.generated.resources.cd_expand
-import myportfolio.composeapp.generated.resources.cd_profile_picture
-import myportfolio.composeapp.generated.resources.cd_toggle_dark_mode
-import myportfolio.composeapp.generated.resources.label_dark_mode
+import myportfolio.composeapp.generated.resources.cd_light_mode
+import myportfolio.composeapp.generated.resources.nav_header_title
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun NavigationSidebar(
-    profile: Profile,
     navigationSections: List<NavigationSection>,
     selectedSection: () -> NavigationSection,
     onSectionSelected: (NavigationSection) -> Unit,
@@ -65,146 +71,86 @@ fun NavigationSidebar(
     onToggleDarkMode: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val sidebarWidth by animateDpAsState(
+        targetValue = if (isCollapsed) 68.dp else 208.dp,
+        animationSpec = tween(220)
+    )
     val rotationAngle by animateFloatAsState(
         targetValue = if (isCollapsed) 180f else 0f,
-        animationSpec = tween(300)
+        animationSpec = tween(220)
     )
+    val activeSection = selectedSection()
 
     Surface(
-        modifier = modifier.fillMaxHeight(),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = DesignSystem.Elevation.lg
+        modifier = modifier
+            .width(sidebarWidth)
+            .fillMaxHeight(),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
+        tonalElevation = 0.dp
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(DesignSystem.Spacing.md),
-            verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.md)
-        ) {
-            // Header with collapse toggle
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Collapse toggle
-                IconButton(
-                    onClick = onToggleCollapse,
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = FeatherIcons.ChevronLeft,
-                        contentDescription = stringResource(
-                            if (isCollapsed) Res.string.cd_expand else Res.string.cd_collapse
-                        ),
-                        modifier = Modifier.rotate(rotationAngle),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
-            AnimatedContent(
-                targetState = isCollapsed,
-                transitionSpec = {
-                    fadeIn() togetherWith fadeOut()
-                }
-            ) { isCollapsedState ->
-                if (!isCollapsedState) {
-                    // Profile section
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
-                    ) {
-                        // Profile picture
-                        Image(
-                            painter = painterResource(profile.profileImageRes),
-                            contentDescription = stringResource(Res.string.cd_profile_picture),
-                            modifier = Modifier
-                                .size(80.dp)
-                                .clip(CircleShape),
-                            contentScale = ContentScale.Crop
-                        )
-
-                        Text(
-                            text = profile.name,
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        Text(
-                            text = profile.title,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                } else {
-                    // Collapsed profile - just profile picture
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(profile.profileImageRes),
-                            contentDescription = stringResource(Res.string.cd_profile_picture),
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape),
-                            contentScale = ContentScale.Crop
-                        )
-                    }
-                }
-            }
-
-            // Navigation items
+        Row(modifier = Modifier.fillMaxSize()) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .padding(horizontal = 12.dp, vertical = DesignSystem.Spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.md)
             ) {
-                navigationSections.forEach { section ->
-                    NavigationItem(
-                        section = section,
-                        isSelected = selectedSection() == section,
-                        onClick = { onSectionSelected(section) },
-                        isCollapsed = isCollapsed
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            // Dark mode toggle
-            if (!isCollapsed) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = if (isCollapsed) 0.dp else 6.dp),
+                    horizontalArrangement = if (isCollapsed) Arrangement.Center else Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = stringResource(Res.string.label_dark_mode),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Switch(
-                        checked = isDarkMode,
-                        onCheckedChange = { onToggleDarkMode() }
-                    )
+                    IconButton(
+                        onClick = onToggleCollapse,
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        Icon(
+                            imageVector = FeatherIcons.ChevronLeft,
+                            contentDescription = stringResource(
+                                if (isCollapsed) Res.string.cd_expand else Res.string.cd_collapse
+                            ),
+                            modifier = Modifier
+                                .size(18.dp)
+                                .rotate(rotationAngle),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-            } else {
-                // Collapsed dark mode toggle - just icon
-                IconButton(
-                    onClick = onToggleDarkMode,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Icon(
-                        imageVector = if (isDarkMode) FeatherIcons.Sun else FeatherIcons.Moon,
-                        contentDescription = stringResource(Res.string.cd_toggle_dark_mode),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
+                    navigationSections.forEach { section ->
+                        NavigationItem(
+                            section = section,
+                            isSelected = activeSection == section,
+                            onClick = { onSectionSelected(section) },
+                            isCollapsed = isCollapsed
+                        )
+                    }
                 }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
+
+                ThemeToggleRow(
+                    isDarkMode = isDarkMode,
+                    isCollapsed = isCollapsed,
+                    onToggleDarkMode = onToggleDarkMode
+                )
             }
+
+            VerticalDivider(
+                thickness = 1.dp,
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
+            )
         }
     }
 }
@@ -216,54 +162,117 @@ private fun NavigationItem(
     onClick: () -> Unit,
     isCollapsed: Boolean
 ) {
-    val backgroundColor = if (isSelected) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        Color.Transparent
-    }
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
 
-    val contentColor = if (isSelected) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.8f) // Use primary color for icons when not selected
-    }
-
-    val textColor = if (isSelected) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
+    val backgroundColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
+            isHovered -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+            else -> Color.Transparent
+        }
+    )
+    val contentColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> MaterialTheme.colorScheme.onPrimaryContainer
+            isHovered -> MaterialTheme.colorScheme.onSurface
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        }
+    )
 
     Surface(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp),
+            .height(42.dp)
+            .hoverable(interactionSource = interactionSource),
         color = backgroundColor,
-        shape = DesignSystem.Cards.shape
+        shape = RoundedCornerShape(10.dp),
+        border = if (isSelected) {
+            BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+        } else {
+            null
+        }
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = if (isCollapsed) DesignSystem.Spacing.sm else DesignSystem.Spacing.md),
+                .padding(horizontal = if (isCollapsed) 0.dp else 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = if (isCollapsed) Arrangement.Center else Arrangement.Start
         ) {
-            val sectionTitle = stringResource(section.titleRes)
+            if (!isCollapsed) {
+                Box(
+                    modifier = Modifier
+                        .width(3.dp)
+                        .height(18.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(
+                            if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent
+                        )
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+            }
+
+            val sectionTitle = stringResource(section.toTitleRes())
             Icon(
-                painter = painterResource(section.icon),
+                painter = painterResource(section.toIconRes()),
                 contentDescription = sectionTitle,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(18.dp),
                 tint = contentColor
             )
 
             if (!isCollapsed) {
-                Spacer(modifier = Modifier.width(DesignSystem.Spacing.sm))
+                Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = sectionTitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    color = textColor
+                    fontSize = 14.sp,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                    color = contentColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ThemeToggleRow(
+    isDarkMode: Boolean,
+    isCollapsed: Boolean,
+    onToggleDarkMode: () -> Unit
+) {
+    val label = stringResource(if (isDarkMode) Res.string.cd_light_mode else Res.string.cd_dark_mode)
+    Surface(
+        onClick = onToggleDarkMode,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(40.dp),
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = if (isCollapsed) 0.dp else 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = if (isCollapsed) Arrangement.Center else Arrangement.spacedBy(10.dp)
+        ) {
+            Icon(
+                imageVector = if (isDarkMode) FeatherIcons.Sun else FeatherIcons.Moon,
+                contentDescription = label,
+                modifier = Modifier.size(17.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            if (!isCollapsed) {
+                Text(
+                    text = label,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

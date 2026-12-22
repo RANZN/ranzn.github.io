@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ranjan.myportfolio.data.models.ContactInfo
-import com.ranjan.myportfolio.presentation.components.common.SectionTitleBody
+import com.ranjan.myportfolio.domain.models.ContactInfo
+import com.ranjan.myportfolio.presentation.components.common.SectionTitle
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import compose.icons.FeatherIcons
 import compose.icons.SimpleIcons
@@ -40,15 +40,18 @@ fun ContactSection(
     isLargeScreen: Boolean
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xl)) {
-        SectionTitleBody(stringResource(Res.string.section_contact))
+        SectionTitle(
+            title = stringResource(Res.string.section_contact),
+            isLargeScreen = isLargeScreen
+        )
 
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = DesignSystem.Cards.shape,
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
             contentColor = MaterialTheme.colorScheme.onSurface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
-            tonalElevation = DesignSystem.Elevation.sm
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+            tonalElevation = 0.dp
         ) {
             Column(
                 modifier = Modifier.padding(DesignSystem.Cards.padding),

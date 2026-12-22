@@ -7,13 +7,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ranjan.myportfolio.data.models.FeaturedItem
-import com.ranjan.myportfolio.data.models.Skill
+import com.ranjan.myportfolio.domain.models.SkillItem
 import com.ranjan.myportfolio.presentation.design.DesignSystem
+import com.ranjan.myportfolio.presentation.mappers.toDrawableRes
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
-fun SkillCard(skill: FeaturedItem) {
+fun SkillCard(skill: SkillItem) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = DesignSystem.Cards.defaultElevationDp),
@@ -30,7 +30,7 @@ fun SkillCard(skill: FeaturedItem) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                painter = painterResource(skill.imageResource),
+                painter = painterResource(skill.icon.toDrawableRes()),
                 contentDescription = skill.title,
                 modifier = Modifier.padding(12.dp).size(24.dp),
                 tint = MaterialTheme.colorScheme.primary

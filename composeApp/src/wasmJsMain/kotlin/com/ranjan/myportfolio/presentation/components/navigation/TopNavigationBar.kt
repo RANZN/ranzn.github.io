@@ -1,20 +1,28 @@
 package com.ranjan.myportfolio.presentation.components.navigation
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import compose.icons.FeatherIcons
-import compose.icons.feathericons.*
-import com.ranjan.myportfolio.data.models.NavigationSection
+import com.ranjan.myportfolio.domain.models.NavigationSection
 import com.ranjan.myportfolio.presentation.design.DesignSystem
+import com.ranjan.myportfolio.presentation.mappers.toIconRes
+import com.ranjan.myportfolio.presentation.mappers.toTitleRes
+import compose.icons.FeatherIcons
+import compose.icons.feathericons.Moon
+import compose.icons.feathericons.Sun
 import myportfolio.composeapp.generated.resources.Res
 import myportfolio.composeapp.generated.resources.cd_dark_mode
 import myportfolio.composeapp.generated.resources.cd_light_mode
@@ -28,161 +36,141 @@ fun TopNavigationBar(
     onSectionSelected: (NavigationSection) -> Unit,
     isCompact: Boolean,
     isDarkMode: Boolean,
-    onToggleDarkMode: () -> Unit
+    onToggleDarkMode: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = DesignSystem.Elevation.xl
+    val activeSection = selectedSection()
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.65f))
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = DesignSystem.Spacing.md, vertical = DesignSystem.Spacing.sm),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
         ) {
-            // Navigation items
-            if (isCompact) {
-                // Compact mode - scrollable horizontal navigation
+            Row(
+                modifier = Modifier
+                    .widthIn(max = DesignSystem.Layout.contentMaxWidth)
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = if (isCompact) DesignSystem.Spacing.md else DesignSystem.Spacing.xxl,
+                        vertical = DesignSystem.Spacing.sm
+                    ),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Row(
                     modifier = Modifier
                         .weight(1f)
                         .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
+                    horizontalArrangement = Arrangement.spacedBy(if (isCompact) 4.dp else 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     navigationSections.forEach { section ->
-                        CompactNavigationItem(
+                        SectionNavTab(
                             section = section,
-                            isSelected = selectedSection() == section,
+                            isSelected = activeSection == section,
+                            showIcon = isCompact,
+                            showLabel = !isCompact || activeSection == section,
                             onClick = { onSectionSelected(section) }
                         )
                     }
                 }
-            } else {
-                // Full mode - centered navigation
-                Row(
-                    modifier = Modifier.weight(1f),
-                    horizontalArrangement = Arrangement.Center
+
+                IconButton(
+                    onClick = onToggleDarkMode,
+                    modifier = Modifier.size(36.dp)
                 ) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.lg),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        navigationSections.forEach { section ->
-                            FullNavigationItem(
-                                section = section,
-                                isSelected = selectedSection() == section,
-                                onClick = { onSectionSelected(section) }
-                            )
-                        }
-                    }
+                    Icon(
+                        imageVector = if (isDarkMode) FeatherIcons.Sun else FeatherIcons.Moon,
+                        contentDescription = stringResource(
+                            if (isDarkMode) Res.string.cd_light_mode else Res.string.cd_dark_mode
+                        ),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
                 }
             }
-
-            // Dark mode toggle
-            IconButton(
-                onClick = onToggleDarkMode,
-                modifier = Modifier.size(40.dp)
-            ) {
-                Icon(
-                    imageVector = if (isDarkMode) FeatherIcons.Sun else FeatherIcons.Moon,
-                    contentDescription = stringResource(
-                        if (isDarkMode) Res.string.cd_light_mode else Res.string.cd_dark_mode
-                    ),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
         }
+
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+        )
     }
 }
 
 @Composable
-private fun CompactNavigationItem(
+private fun SectionNavTab(
     section: NavigationSection,
     isSelected: Boolean,
+    showIcon: Boolean,
+    showLabel: Boolean,
     onClick: () -> Unit
 ) {
-    val backgroundColor = if (isSelected) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        Color.Transparent
-    }
-
-    val contentColor = if (isSelected) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
+    val contentColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.onBackground
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
+    )
+    val indicatorColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            Color.Transparent
+        }
+    )
+    val containerColor by animateColorAsState(
+        targetValue = if (isSelected) {
+            MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+        } else {
+            Color.Transparent
+        }
+    )
 
     Surface(
         onClick = onClick,
-        modifier = Modifier.height(40.dp),
-        color = backgroundColor,
-        shape = DesignSystem.Cards.shape
+        shape = RoundedCornerShape(8.dp),
+        color = containerColor
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = if (isSelected) DesignSystem.Spacing.md else DesignSystem.Spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(if (isSelected) DesignSystem.Spacing.sm else 0.dp)
+        val sectionTitle = stringResource(section.toTitleRes())
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            val sectionTitle = stringResource(section.titleRes)
-            Icon(
-                painter = painterResource(section.icon),
-                contentDescription = sectionTitle,
-                modifier = Modifier.size(16.dp),
-                tint = contentColor
-            )
-
-            // Show text only when selected in compact mode
-            if (isSelected) {
-                Text(
-                    text = sectionTitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = contentColor
-                )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                if (showIcon) {
+                    Icon(
+                        painter = painterResource(section.toIconRes()),
+                        contentDescription = sectionTitle,
+                        modifier = Modifier.size(15.dp),
+                        tint = contentColor
+                    )
+                }
+                if (showLabel) {
+                    Text(
+                        text = sectionTitle,
+                        fontSize = 14.sp,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                        color = contentColor,
+                        maxLines = 1
+                    )
+                }
             }
-        }
-    }
-}
-
-@Composable
-private fun FullNavigationItem(
-    section: NavigationSection,
-    isSelected: Boolean,
-    onClick: () -> Unit
-) {
-    val textColor = if (isSelected) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.7f) // Use primary color instead of onSurface
-    }
-
-    TextButton(
-        onClick = onClick,
-        colors = ButtonDefaults.textButtonColors(
-            contentColor = textColor
-        ),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
-        ) {
-            val sectionTitle = stringResource(section.titleRes)
-            Icon(
-                painter = painterResource(section.icon),
-                contentDescription = sectionTitle,
-                modifier = Modifier.size(18.dp),
-                tint = textColor
-            )
-            Text(
-                text = sectionTitle,
-                fontSize = 16.sp,
-                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                letterSpacing = 0.5.sp
+            Box(
+                modifier = Modifier
+                    .width(if (isSelected) 20.dp else 0.dp)
+                    .height(2.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(indicatorColor)
             )
         }
     }

@@ -1,8 +1,8 @@
 package com.ranjan.myportfolio.data.repository
 
+import com.ranjan.myportfolio.data.mapper.toArticle
 import com.ranjan.myportfolio.data.models.RssResponse
 import com.ranjan.myportfolio.domain.models.Article
-import com.ranjan.myportfolio.domain.models.toArticle
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.request.*

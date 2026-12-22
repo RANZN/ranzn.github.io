@@ -20,9 +20,9 @@ import kotlin.math.sin
 fun AnimatedBackground(modifier: Modifier = Modifier) {
     val infiniteTransition = rememberInfiniteTransition(label = "background_animation")
     
-    val primaryColor = Color(0xFF00E5FF)
-    val secondaryColor = Color(0xFF7C4DFF)
-    val tertiaryColor = Color(0xFFFF2D95)
+    val primaryColor = Color(0xFF00E5FF).copy(alpha = 0.45f)
+    val secondaryColor = Color(0xFF7C4DFF).copy(alpha = 0.40f)
+    val tertiaryColor = Color(0xFFFF2D95).copy(alpha = 0.35f)
     
     val offset1 by infiniteTransition.animateFloat(
         initialValue = 0f,

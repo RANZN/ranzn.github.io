@@ -2,14 +2,19 @@ package com.ranjan.myportfolio.di
 
 import com.ranjan.myportfolio.data.repository.ArticlesRepository
 import com.ranjan.myportfolio.data.repository.PortfolioRepositoryImpl
+import com.ranjan.myportfolio.data.source.PortfolioLocalDataSource
+import com.ranjan.myportfolio.domain.navigation.NavigationManager
 import com.ranjan.myportfolio.domain.repository.PortfolioRepository
+import com.ranjan.myportfolio.domain.usecase.GetArticlesUseCase
+import com.ranjan.myportfolio.domain.usecase.GetPortfolioOverviewUseCase
+import com.ranjan.myportfolio.domain.usecase.GetResumeDocumentUseCase
 import com.ranjan.myportfolio.navigation.BrowserNavigationManager
-import com.ranjan.myportfolio.navigation.NavigationManager
 import com.ranjan.myportfolio.presentation.ui.PortfolioViewModel
 import io.ktor.client.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.bind
@@ -27,12 +32,15 @@ val dataModule = module {
             }
         }
     }
-    singleOf(::PortfolioRepositoryImpl) bind PortfolioRepository::class
+    singleOf(::PortfolioLocalDataSource)
     singleOf(::ArticlesRepository)
+    singleOf(::PortfolioRepositoryImpl) bind PortfolioRepository::class
 }
 
 val domainModule = module {
-    // Add use cases here when needed
+    factoryOf(::GetPortfolioOverviewUseCase)
+    factoryOf(::GetArticlesUseCase)
+    factoryOf(::GetResumeDocumentUseCase)
 }
 
 val presentationModule = module {
