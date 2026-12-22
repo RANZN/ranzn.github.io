@@ -59,9 +59,12 @@ string|section_experience|RXhwZXJpZW5jZQ==
 string|section_projects|UmVjZW50IFByb2plY3Rz
 string|section_tools|UHJlbWl1bSBUb29scw==
 string|tools_ai|QUkgVG9vbHM=
-string|tools_backend|QmFja2VuZA==
-string|tools_databases|RGF0YWJhc2Vz
+string|tools_android|QW5kcm9pZCBEZXZlbG9wbWVudA==
+string|tools_architecture|QXJjaGl0ZWN0dXJlICYgQXN5bmM=
+string|tools_backend|TmV0d29ya2luZyAmIEJhY2tlbmQ=
+string|tools_databases|RGF0YWJhc2VzICYgUGVyc2lzdGVuY2U=
 string|tools_development|RGV2ZWxvcG1lbnQgVG9vbHM=
+string|tools_di|RGVwZW5kZW5jeSBJbmplY3Rpb24=
+string|tools_kmp|Q3Jvc3MtUGxhdGZvcm0gKEtNUCAvIENNUCk=
 string|tools_languages|TGFuZ3VhZ2Vz
-string|tools_mobile|TW9iaWxl
 string|tools_version_control|VmVyc2lvbiBDb250cm9s
