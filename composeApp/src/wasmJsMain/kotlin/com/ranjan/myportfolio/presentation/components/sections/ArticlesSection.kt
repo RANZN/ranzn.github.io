@@ -1,18 +1,36 @@
 package com.ranjan.myportfolio.presentation.components.sections
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ranjan.myportfolio.presentation.components.LoadingScreen
 import com.ranjan.myportfolio.presentation.components.cards.ArticleCard
 import com.ranjan.myportfolio.presentation.components.common.SectionTitleBody
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import com.ranjan.myportfolio.presentation.ui.ArticlesState
+import compose.icons.FeatherIcons
 import compose.icons.SimpleIcons
+import compose.icons.feathericons.ExternalLink
 import compose.icons.simpleicons.Medium
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.articles_error_more
+import myportfolio.composeapp.generated.resources.articles_view_all
+import myportfolio.composeapp.generated.resources.section_articles
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ArticlesSection(
@@ -22,24 +40,24 @@ fun ArticlesSection(
     Column(
         verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xl)
     ) {
-        SectionTitleBody("Articles")
+        SectionTitleBody(stringResource(Res.string.section_articles))
 
         when (articlesState) {
             is ArticlesState.Error -> {
                 ArticlesMoreButton(
-                    text = "Failed to get Articles, Check All Articles on Medium -->",
-                    onClick = { onClick(articlesState.mediumUrl) })
+                    text = stringResource(Res.string.articles_error_more),
+                    onClick = { onClick(articlesState.mediumUrl) }
+                )
             }
 
             ArticlesState.Loading -> {
-                Card(
+                Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    elevation = CardDefaults.cardElevation(defaultElevation = DesignSystem.Cards.defaultElevationDp),
                     shape = DesignSystem.Cards.shape,
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    )
+                    color = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+                    tonalElevation = DesignSystem.Elevation.sm
                 ) {
                     LoadingScreen(modifier = Modifier.padding(vertical = 40.dp))
                 }
@@ -52,7 +70,10 @@ fun ArticlesSection(
                     articlesState.articles.forEach { article ->
                         ArticleCard(article, onClick)
                     }
-                    ArticlesMoreButton(text = "Check All Articles -->", onClick = { onClick(articlesState.mediumUrl) })
+                    ArticlesMoreButton(
+                        text = stringResource(Res.string.articles_view_all),
+                        onClick = { onClick(articlesState.mediumUrl) }
+                    )
                 }
             }
         }
@@ -60,27 +81,71 @@ fun ArticlesSection(
 }
 
 @Composable
-fun ArticlesMoreButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = DesignSystem.Cards.defaultElevationDp),
+fun ArticlesMoreButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
+    val borderColor by animateColorAsState(
+        targetValue = if (isHovered) {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
+        } else {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+        }
+    )
+
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(DesignSystem.Cards.shape)
+            .hoverable(interactionSource = interactionSource)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            ),
         shape = DesignSystem.Cards.shape,
-        onClick = onClick,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface
-        )
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, borderColor),
+        tonalElevation = DesignSystem.Elevation.sm
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(horizontal = DesignSystem.Cards.padding, vertical = 18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.md)
         ) {
-            Icon(
-                imageVector = SimpleIcons.Medium,
-                contentDescription = "Check All Articles -->",
-                modifier = Modifier.padding(16.dp).size(40.dp),
+            Surface(
+                modifier = Modifier.size(40.dp),
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = SimpleIcons.Medium,
+                        contentDescription = text,
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+
+            Text(
+                text = text,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f)
             )
-            Text(text)
+
+            Icon(
+                imageVector = FeatherIcons.ExternalLink,
+                contentDescription = text,
+                modifier = Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.primary
+            )
         }
     }
 }

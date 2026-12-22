@@ -1,5 +1,6 @@
 package com.ranjan.myportfolio.presentation.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,7 +32,11 @@ import com.ranjan.myportfolio.presentation.design.DesignSystem
 import compose.icons.FeatherIcons
 import compose.icons.feathericons.Download
 import kotlinx.collections.immutable.PersistentList
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.action_download_resume
+import myportfolio.composeapp.generated.resources.cd_profile_picture
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ProfileUi(
@@ -57,7 +63,7 @@ fun ProfileUi(
             ) {
                 Image(
                     painter = painterResource(profile.profileImageRes),
-                    contentDescription = "Profile Picture",
+                    contentDescription = stringResource(Res.string.cd_profile_picture),
                     modifier = Modifier
                 )
             }
@@ -80,13 +86,19 @@ fun ProfileUi(
                 horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
             ) {
                 mediaPlatforms.forEach { platform ->
-                    SocialMediaButton(
-                        icon = platform.icon,
-                        label = platform.label,
-                        url = platform.url,
-                        onClick = onPlatformClick,
-                        modifier = Modifier
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFFF6F8FA),
+                        border = BorderStroke(1.dp, Color(0xFFD0D7DE))
+                    ) {
+                        SocialMediaButton(
+                            icon = platform.icon,
+                            label = platform.label,
+                            url = platform.url,
+                            onClick = onPlatformClick,
+                            modifier = Modifier.size(44.dp)
+                        )
+                    }
                 }
             }
 
@@ -101,12 +113,12 @@ fun ProfileUi(
             ) {
                 Icon(
                     imageVector = FeatherIcons.Download,
-                    contentDescription = "Download Resume",
+                    contentDescription = stringResource(Res.string.action_download_resume),
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Download Resume",
+                    text = stringResource(Res.string.action_download_resume),
                     fontWeight = FontWeight.SemiBold
                 )
             }

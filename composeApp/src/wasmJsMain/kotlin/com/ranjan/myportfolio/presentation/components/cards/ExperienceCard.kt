@@ -1,9 +1,16 @@
 package com.ranjan.myportfolio.presentation.components.cards
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -16,26 +23,40 @@ import compose.icons.FeatherIcons
 import compose.icons.feathericons.Briefcase
 import compose.icons.feathericons.Calendar
 import compose.icons.feathericons.MapPin
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.cd_experience
+import myportfolio.composeapp.generated.resources.label_highlights
+import myportfolio.composeapp.generated.resources.label_present
+import myportfolio.composeapp.generated.resources.label_technologies
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ExperienceCard(experience: Experience) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = DesignSystem.Cards.defaultElevationDp
-        ),
+    val interactionSource = remember { MutableInteractionSource() }
+    val isHovered by interactionSource.collectIsHoveredAsState()
+    val borderColor by animateColorAsState(
+        targetValue = if (isHovered) {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+        } else {
+            MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
+        }
+    )
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .hoverable(interactionSource = interactionSource),
         shape = DesignSystem.Cards.shape,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface
-        )
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, borderColor),
+        tonalElevation = DesignSystem.Elevation.sm
     ) {
         Row(
             modifier = Modifier
                 .padding(DesignSystem.Cards.padding)
                 .fillMaxWidth()
         ) {
-
             // Company Icon
             Column(
                 modifier = Modifier.padding(end = DesignSystem.Spacing.lg),
@@ -43,8 +64,9 @@ fun ExperienceCard(experience: Experience) {
             ) {
                 Surface(
                     modifier = Modifier.size(48.dp),
-                    shape = DesignSystem.Cards.shape,
-                    color = MaterialTheme.colorScheme.primaryContainer
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f))
                 ) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -52,9 +74,9 @@ fun ExperienceCard(experience: Experience) {
                     ) {
                         Icon(
                             imageVector = FeatherIcons.Briefcase,
-                            contentDescription = null,
+                            contentDescription = stringResource(Res.string.cd_experience),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier.size(22.dp)
                         )
                     }
                 }
@@ -63,7 +85,6 @@ fun ExperienceCard(experience: Experience) {
             Column(
                 modifier = Modifier.weight(1f)
             ) {
-
                 Text(
                     text = experience.role,
                     style = MaterialTheme.typography.headlineSmall,
@@ -85,20 +106,24 @@ fun ExperienceCard(experience: Experience) {
                     horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm),
                     verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xs)
                 ) {
-
+                    val endLabel = if (experience.isCurrent) {
+                        stringResource(Res.string.label_present)
+                    } else {
+                        experience.endDate
+                    }
                     ExperienceChip(
-                        FeatherIcons.Calendar,
-                        "${experience.startDate} - ${if (experience.isCurrent) "Present" else experience.endDate}"
+                        icon = FeatherIcons.Calendar,
+                        text = "${experience.startDate} - $endLabel"
                     )
 
                     ExperienceChip(
-                        FeatherIcons.MapPin,
-                        experience.location
+                        icon = FeatherIcons.MapPin,
+                        text = experience.location
                     )
 
                     ExperienceChip(
-                        FeatherIcons.Briefcase,
-                        experience.employmentType
+                        icon = FeatherIcons.Briefcase,
+                        text = experience.employmentType
                     )
                 }
 
@@ -112,13 +137,11 @@ fun ExperienceCard(experience: Experience) {
                     )
                 }
 
-
                 if (experience.technologies.isNotEmpty()) {
-
                     Spacer(Modifier.height(DesignSystem.Spacing.lg))
 
                     Text(
-                        text = "Technologies",
+                        text = stringResource(Res.string.label_technologies),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -126,23 +149,32 @@ fun ExperienceCard(experience: Experience) {
                     Spacer(Modifier.height(DesignSystem.Spacing.sm))
 
                     FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
+                        horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm),
+                        verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
                     ) {
                         experience.technologies.forEach { tech ->
-                            SuggestionChip(
-                                onClick = {},
-                                label = { Text(tech) }
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                            ) {
+                                Text(
+                                    text = tech,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
                         }
                     }
                 }
 
                 if (experience.highlights.isNotEmpty()) {
-
                     Spacer(Modifier.height(DesignSystem.Spacing.lg))
 
                     Text(
-                        text = "Highlights",
+                        text = stringResource(Res.string.label_highlights),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -156,7 +188,6 @@ fun ExperienceCard(experience: Experience) {
                             Row(
                                 verticalAlignment = Alignment.Top
                             ) {
-
                                 Text(
                                     text = "•",
                                     style = MaterialTheme.typography.bodyLarge,
@@ -187,27 +218,27 @@ private fun ExperienceChip(
 ) {
     Surface(
         shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.secondaryContainer
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Row(
             modifier = Modifier.padding(
-                horizontal = DesignSystem.Spacing.sm,
-                vertical = DesignSystem.Spacing.xs
+                horizontal = 10.dp,
+                vertical = 5.dp
             ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                modifier = Modifier.size(14.dp),
+                modifier = Modifier.size(13.dp),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer
             )
 
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodySmall,
+                fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                 fontWeight = FontWeight.Medium
             )

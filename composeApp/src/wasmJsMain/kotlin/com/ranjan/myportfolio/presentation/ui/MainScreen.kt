@@ -8,14 +8,25 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.unit.dp
 import com.ranjan.myportfolio.UserData
 import com.ranjan.myportfolio.data.models.NavigationSection
 import com.ranjan.myportfolio.presentation.components.cards.ExperienceCard
 import com.ranjan.myportfolio.presentation.components.common.SectionTitle
 import com.ranjan.myportfolio.presentation.components.sections.*
 import com.ranjan.myportfolio.presentation.design.DesignSystem
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.section_experience_line1
+import myportfolio.composeapp.generated.resources.section_experience_line2
+import myportfolio.composeapp.generated.resources.section_tools_line1
+import myportfolio.composeapp.generated.resources.section_tools_line2
+import myportfolio.composeapp.generated.resources.tools_ai
+import myportfolio.composeapp.generated.resources.tools_backend
+import myportfolio.composeapp.generated.resources.tools_databases
+import myportfolio.composeapp.generated.resources.tools_development
+import myportfolio.composeapp.generated.resources.tools_languages
+import myportfolio.composeapp.generated.resources.tools_mobile
+import myportfolio.composeapp.generated.resources.tools_version_control
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun MainContent(
@@ -32,8 +43,8 @@ fun MainContent(
             .fillMaxSize()
             .widthIn(max = DesignSystem.Layout.contentMaxWidth)
             .padding(horizontal = if (isLargeScreen) DesignSystem.Spacing.xxl else DesignSystem.Spacing.lg),
-        contentPadding = PaddingValues(vertical = DesignSystem.Spacing.exl),
-        verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xxxl),
+        contentPadding = PaddingValues(vertical = DesignSystem.Spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xxl),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (isLargeScreen.not()) item {
@@ -46,65 +57,65 @@ fun MainContent(
             )
         }
         item(key = NavigationSection.ABOUT) {
-            AboutSection(profile = portfolioState.profile)
-        }
-
-        item {
-            Spacer(Modifier.fillMaxWidth().height(200.dp).blur(50.dp))
+            AboutSection(
+                profile = portfolioState.profile,
+                isLargeScreen = isLargeScreen
+            )
         }
 
         item(NavigationSection.SKILLS) {
             SectionTitle(
-                line1 = "PREMIUM",
-                line2 = "TOOLS"
+                line1 = stringResource(Res.string.section_tools_line1),
+                line2 = stringResource(Res.string.section_tools_line2),
+                isLargeScreen = isLargeScreen
             )
         }
 
         item {
             ToolsSection(
-                title = "AI Tools",
+                title = stringResource(Res.string.tools_ai),
                 tools = UserData.AI_TOOLS,
             )
         }
 
         item {
             ToolsSection(
-                title = "Development Tools",
+                title = stringResource(Res.string.tools_development),
                 tools = UserData.DEVELOPMENT_TOOLS,
             )
         }
 
         item {
             ToolsSection(
-                title = "Version Control",
+                title = stringResource(Res.string.tools_version_control),
                 tools = UserData.VERSION_CONTROL,
             )
         }
 
         item {
             ToolsSection(
-                title = "Databases",
+                title = stringResource(Res.string.tools_databases),
                 tools = UserData.DATABASES,
             )
         }
 
         item {
             ToolsSection(
-                title = "Backend",
+                title = stringResource(Res.string.tools_backend),
                 tools = UserData.BACKEND,
             )
         }
 
         item {
             ToolsSection(
-                title = "Mobile",
+                title = stringResource(Res.string.tools_mobile),
                 tools = UserData.MOBILE,
             )
         }
 
         item {
             ToolsSection(
-                title = "Languages",
+                title = stringResource(Res.string.tools_languages),
                 tools = UserData.LANGUAGES,
             )
         }
@@ -119,15 +130,15 @@ fun MainContent(
 
         item(NavigationSection.EXPERIENCE) {
             SectionTitle(
-                line1 = "5+ Years of",
-                line2 = "EXPERIENCE"
+                line1 = stringResource(Res.string.section_experience_line1),
+                line2 = stringResource(Res.string.section_experience_line2),
+                isLargeScreen = isLargeScreen
             )
         }
 
         items(portfolioState.experience) {
             ExperienceCard(experience = it)
         }
-
 
         item(NavigationSection.ARTICLES) {
             ArticlesSection(

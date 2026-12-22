@@ -1,20 +1,36 @@
 package com.ranjan.myportfolio.presentation.components.sections
 
-import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import compose.icons.FeatherIcons
-import compose.icons.SimpleIcons
-import compose.icons.feathericons.*
-import compose.icons.simpleicons.*
 import com.ranjan.myportfolio.data.models.ContactInfo
 import com.ranjan.myportfolio.presentation.components.common.SectionTitleBody
 import com.ranjan.myportfolio.presentation.design.DesignSystem
+import compose.icons.FeatherIcons
+import compose.icons.SimpleIcons
+import compose.icons.feathericons.Download
+import compose.icons.feathericons.Mail
+import compose.icons.simpleicons.Github
+import compose.icons.simpleicons.Linkedin
+import compose.icons.simpleicons.Medium
+import compose.icons.simpleicons.Twitter
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.contact_email
+import myportfolio.composeapp.generated.resources.contact_github
+import myportfolio.composeapp.generated.resources.contact_headline
+import myportfolio.composeapp.generated.resources.contact_linkedin
+import myportfolio.composeapp.generated.resources.contact_medium
+import myportfolio.composeapp.generated.resources.contact_resume_pdf
+import myportfolio.composeapp.generated.resources.contact_subtitle
+import myportfolio.composeapp.generated.resources.contact_twitter
+import myportfolio.composeapp.generated.resources.section_contact
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ContactSection(
@@ -23,107 +39,94 @@ fun ContactSection(
     onDownloadResume: () -> Unit = {},
     isLargeScreen: Boolean
 ) {
-
     Column(verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.xl)) {
-        SectionTitleBody("Contact Me")
+        SectionTitleBody(stringResource(Res.string.section_contact))
 
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .border(
-                    width = 1.dp,
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                    shape = DesignSystem.Cards.shape
-                ),
-            elevation = CardDefaults.cardElevation(defaultElevation = DesignSystem.Cards.defaultElevationDp),
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
             shape = DesignSystem.Cards.shape,
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface
-            )
+            color = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+            tonalElevation = DesignSystem.Elevation.sm
         ) {
             Column(
                 modifier = Modifier.padding(DesignSystem.Cards.padding),
                 verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.md)
             ) {
                 Text(
-                    text = "Let's work together!",
+                    text = stringResource(Res.string.contact_headline),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "I'm always interested in new opportunities and exciting projects. Feel free to reach out!",
+                    text = stringResource(Res.string.contact_subtitle),
                     style = MaterialTheme.typography.bodyLarge,
                     lineHeight = 24.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                Spacer(modifier = Modifier.height(DesignSystem.Spacing.md))
+                Spacer(modifier = Modifier.height(DesignSystem.Spacing.sm))
 
-                // Create list of available contact methods
+                val emailLabel = stringResource(Res.string.contact_email)
+                val linkedInLabel = stringResource(Res.string.contact_linkedin)
+                val githubLabel = stringResource(Res.string.contact_github)
+                val twitterLabel = stringResource(Res.string.contact_twitter)
+                val mediumLabel = stringResource(Res.string.contact_medium)
+                val resumeLabel = stringResource(Res.string.contact_resume_pdf)
+
                 val contactMethods = buildList {
-                    // Email (always available)
                     add(
                         ContactMethod(
                             icon = FeatherIcons.Mail,
-                            label = "Email",
+                            label = emailLabel,
                             action = { onClick("mailto:${contactInfo.email}") }
                         )
                     )
-
-                    // LinkedIn (always available)
                     add(
                         ContactMethod(
                             icon = SimpleIcons.Linkedin,
-                            label = "LinkedIn",
+                            label = linkedInLabel,
                             action = { onClick(contactInfo.linkedin) }
                         )
                     )
-
-                    // GitHub (always available)
                     add(
                         ContactMethod(
                             icon = SimpleIcons.Github,
-                            label = "GitHub",
+                            label = githubLabel,
                             action = { onClick(contactInfo.github) }
                         )
                     )
-
-                    // Twitter (only if available)
                     contactInfo.twitter?.let { twitterUrl ->
                         add(
                             ContactMethod(
                                 icon = SimpleIcons.Twitter,
-                                label = "Twitter",
+                                label = twitterLabel,
                                 action = { onClick(twitterUrl) }
                             )
                         )
                     }
-
-                    // Medium (only if available)
                     contactInfo.medium.let { mediumUrl ->
                         add(
                             ContactMethod(
                                 icon = SimpleIcons.Medium,
-                                label = "Medium",
+                                label = mediumLabel,
                                 action = { onClick(mediumUrl) }
                             )
                         )
                     }
-
-                    // Resume PDF download
                     add(
                         ContactMethod(
                             icon = FeatherIcons.Download,
-                            label = "Resume (PDF)",
+                            label = resumeLabel,
+                            isPrimary = true,
                             action = onDownloadResume
                         )
                     )
                 }
 
                 if (isLargeScreen) {
-                    // Large screen - arrange in rows (2 columns)
                     val chunkedMethods = contactMethods.chunked(2)
                     Column(
                         verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
@@ -134,21 +137,11 @@ fun ContactSection(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 rowMethods.forEach { method ->
-                                    OutlinedButton(
-                                        onClick = method.action,
-                                        modifier = Modifier.weight(1f),
-                                        shape = DesignSystem.Cards.shape
-                                    ) {
-                                        Icon(
-                                            imageVector = method.icon,
-                                            contentDescription = method.label,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(DesignSystem.Spacing.sm))
-                                        Text(method.label)
-                                    }
+                                    ContactActionButton(
+                                        method = method,
+                                        modifier = Modifier.weight(1f)
+                                    )
                                 }
-                                // Add empty space if odd number of methods in the row
                                 if (rowMethods.size == 1) {
                                     Spacer(modifier = Modifier.weight(1f))
                                 }
@@ -156,24 +149,14 @@ fun ContactSection(
                         }
                     }
                 } else {
-                    // Small screen - single column layout
                     Column(
                         verticalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
                     ) {
                         contactMethods.forEach { method ->
-                            OutlinedButton(
-                                onClick = method.action,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = DesignSystem.Cards.shape
-                            ) {
-                                Icon(
-                                    imageVector = method.icon,
-                                    contentDescription = method.label,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(modifier = Modifier.width(DesignSystem.Spacing.sm))
-                                Text(method.label)
-                            }
+                            ContactActionButton(
+                                method = method,
+                                modifier = Modifier.fillMaxWidth()
+                            )
                         }
                     }
                 }
@@ -182,8 +165,48 @@ fun ContactSection(
     }
 }
 
-private data class ContactMethod(
+@Composable
+private fun ContactActionButton(
+    method: ContactMethod,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(12.dp)
+    if (method.isPrimary) {
+        Button(
+            onClick = method.action,
+            modifier = modifier.height(46.dp),
+            shape = shape
+        ) {
+            Icon(
+                imageVector = method.icon,
+                contentDescription = method.label,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(modifier = Modifier.width(DesignSystem.Spacing.sm))
+            Text(text = method.label, fontWeight = FontWeight.SemiBold)
+        }
+    } else {
+        OutlinedButton(
+            onClick = method.action,
+            modifier = modifier.height(46.dp),
+            shape = shape,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        ) {
+            Icon(
+                imageVector = method.icon,
+                contentDescription = method.label,
+                modifier = Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.width(DesignSystem.Spacing.sm))
+            Text(text = method.label, fontWeight = FontWeight.Medium)
+        }
+    }
+}
+
+data class ContactMethod(
     val icon: androidx.compose.ui.graphics.vector.ImageVector,
     val label: String,
+    val isPrimary: Boolean = false,
     val action: () -> Unit
 )

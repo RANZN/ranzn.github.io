@@ -15,7 +15,11 @@ import compose.icons.FeatherIcons
 import compose.icons.feathericons.*
 import com.ranjan.myportfolio.data.models.NavigationSection
 import com.ranjan.myportfolio.presentation.design.DesignSystem
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.cd_dark_mode
+import myportfolio.composeapp.generated.resources.cd_light_mode
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TopNavigationBar(
@@ -83,7 +87,9 @@ fun TopNavigationBar(
             ) {
                 Icon(
                     imageVector = if (isDarkMode) FeatherIcons.Sun else FeatherIcons.Moon,
-                    contentDescription = if (isDarkMode) "Light Mode" else "Dark Mode",
+                    contentDescription = stringResource(
+                        if (isDarkMode) Res.string.cd_light_mode else Res.string.cd_dark_mode
+                    ),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(20.dp)
                 )
@@ -121,9 +127,10 @@ private fun CompactNavigationItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(if (isSelected) DesignSystem.Spacing.sm else 0.dp)
         ) {
+            val sectionTitle = stringResource(section.titleRes)
             Icon(
                 painter = painterResource(section.icon),
-                contentDescription = section.title,
+                contentDescription = sectionTitle,
                 modifier = Modifier.size(16.dp),
                 tint = contentColor
             )
@@ -131,7 +138,7 @@ private fun CompactNavigationItem(
             // Show text only when selected in compact mode
             if (isSelected) {
                 Text(
-                    text = section.title,
+                    text = sectionTitle,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = contentColor
@@ -164,14 +171,15 @@ private fun FullNavigationItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(DesignSystem.Spacing.sm)
         ) {
+            val sectionTitle = stringResource(section.titleRes)
             Icon(
                 painter = painterResource(section.icon),
-                contentDescription = section.title,
+                contentDescription = sectionTitle,
                 modifier = Modifier.size(18.dp),
                 tint = textColor
             )
             Text(
-                text = section.title,
+                text = sectionTitle,
                 fontSize = 16.sp,
                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                 letterSpacing = 0.5.sp

@@ -21,6 +21,9 @@ import com.ranjan.myportfolio.presentation.ui.*
 import com.ranjan.myportfolio.presentation.util.forwardScrollTo
 import kotlinx.browser.document
 import kotlinx.browser.window
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.document_title
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.w3c.dom.HTMLAnchorElement
 
@@ -39,8 +42,9 @@ fun App() {
         }
     }
 
-    LaunchedEffect(portfolioState.profile.name) {
-        document.title = "${portfolioState.profile.name} | Kotlin Multiplatform & Senior Android Developer"
+    val documentTitle = stringResource(Res.string.document_title, portfolioState.profile.name)
+    LaunchedEffect(documentTitle) {
+        document.title = documentTitle
     }
 
     MaterialTheme(

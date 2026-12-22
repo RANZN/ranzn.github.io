@@ -44,7 +44,14 @@ import compose.icons.FeatherIcons
 import compose.icons.feathericons.ChevronLeft
 import compose.icons.feathericons.Moon
 import compose.icons.feathericons.Sun
+import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.cd_collapse
+import myportfolio.composeapp.generated.resources.cd_expand
+import myportfolio.composeapp.generated.resources.cd_profile_picture
+import myportfolio.composeapp.generated.resources.cd_toggle_dark_mode
+import myportfolio.composeapp.generated.resources.label_dark_mode
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun NavigationSidebar(
@@ -87,7 +94,9 @@ fun NavigationSidebar(
                 ) {
                     Icon(
                         imageVector = FeatherIcons.ChevronLeft,
-                        contentDescription = if (isCollapsed) "Expand" else "Collapse",
+                        contentDescription = stringResource(
+                            if (isCollapsed) Res.string.cd_expand else Res.string.cd_collapse
+                        ),
                         modifier = Modifier.rotate(rotationAngle),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
@@ -108,7 +117,7 @@ fun NavigationSidebar(
                         // Profile picture
                         Image(
                             painter = painterResource(profile.profileImageRes),
-                            contentDescription = "Profile Picture",
+                            contentDescription = stringResource(Res.string.cd_profile_picture),
                             modifier = Modifier
                                 .size(80.dp)
                                 .clip(CircleShape),
@@ -140,7 +149,7 @@ fun NavigationSidebar(
                     ) {
                         Image(
                             painter = painterResource(profile.profileImageRes),
-                            contentDescription = "Profile Picture",
+                            contentDescription = stringResource(Res.string.cd_profile_picture),
                             modifier = Modifier
                                 .size(40.dp)
                                 .clip(CircleShape),
@@ -174,7 +183,7 @@ fun NavigationSidebar(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Dark Mode",
+                        text = stringResource(Res.string.label_dark_mode),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -191,7 +200,7 @@ fun NavigationSidebar(
                 ) {
                     Icon(
                         imageVector = if (isDarkMode) FeatherIcons.Sun else FeatherIcons.Moon,
-                        contentDescription = "Toggle Dark Mode",
+                        contentDescription = stringResource(Res.string.cd_toggle_dark_mode),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -240,9 +249,10 @@ private fun NavigationItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = if (isCollapsed) Arrangement.Center else Arrangement.Start
         ) {
+            val sectionTitle = stringResource(section.titleRes)
             Icon(
                 painter = painterResource(section.icon),
-                contentDescription = section.title,
+                contentDescription = sectionTitle,
                 modifier = Modifier.size(20.dp),
                 tint = contentColor
             )
@@ -250,7 +260,7 @@ private fun NavigationItem(
             if (!isCollapsed) {
                 Spacer(modifier = Modifier.width(DesignSystem.Spacing.sm))
                 Text(
-                    text = section.title,
+                    text = sectionTitle,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                     color = textColor
