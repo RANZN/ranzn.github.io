@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ranjan.myportfolio.domain.models.NavigationSection
 import com.ranjan.myportfolio.domain.navigation.NavigationManager
+import com.ranjan.myportfolio.domain.platform.PlatformActions
 import com.ranjan.myportfolio.domain.usecase.GetArticlesUseCase
 import com.ranjan.myportfolio.domain.usecase.GetPortfolioOverviewUseCase
 import com.ranjan.myportfolio.domain.usecase.GetResumeDocumentUseCase
@@ -19,13 +20,14 @@ import kotlinx.coroutines.launch
 
 /**
  * ViewModel following Clean Architecture + MVI.
- * Depends only on domain use cases and abstractions.
+ * Depends only on domain use cases and platform abstractions.
  */
 class PortfolioViewModel(
     private val getPortfolioOverviewUseCase: GetPortfolioOverviewUseCase,
     private val getArticlesUseCase: GetArticlesUseCase,
     private val getResumeDocumentUseCase: GetResumeDocumentUseCase,
-    private val navigationManager: NavigationManager
+    private val navigationManager: NavigationManager,
+    private val platformActions: PlatformActions
 ) : ViewModel() {
 
     private val initialOverview = getPortfolioOverviewUseCase()
@@ -62,9 +64,6 @@ class PortfolioViewModel(
                 _events.emit(UiEvent.ScrollToSection(section))
             }
         }
-        if (initialSection != NavigationSection.ABOUT) {
-            _events.tryEmit(UiEvent.ScrollToSection(initialSection))
-        }
         handleIntent(PortfolioIntent.LoadPortfolioData)
     }
 
@@ -83,6 +82,7 @@ class PortfolioViewModel(
             is PortfolioIntent.SetSidebarCollapsed -> setSidebarCollapsed(intent.collapsed)
             is PortfolioIntent.SelectSection -> selectSection(intent.section)
             is PortfolioIntent.OnVisibleSectionChanged -> onVisibleSectionChanged(intent.section)
+            is PortfolioIntent.UpdateDocumentTitle -> platformActions.setDocumentTitle(intent.title)
         }
     }
 
@@ -143,6 +143,7 @@ class PortfolioViewModel(
 
     private fun selectSection(section: NavigationSection) {
         _uiState.update { it.copy(selectedSection = section) }
+        navigationManager.updateUrl(section)
         viewModelScope.launch {
             _events.emit(UiEvent.ScrollToSection(section))
         }
@@ -177,17 +178,11 @@ class PortfolioViewModel(
     }
 
     fun launchUrl(url: String) {
-        if (url.isNotBlank()) {
-            viewModelScope.launch {
-                _events.emit(UiEvent.OpenUrl(url))
-            }
-        }
+        platformActions.openExternalUrl(url)
     }
 
     fun downloadResume() {
         val resume = getResumeDocumentUseCase()
-        viewModelScope.launch {
-            _events.emit(UiEvent.DownloadResume(resume.url, resume.fileName))
-        }
+        platformActions.downloadFile(resume.url, resume.fileName)
     }
 }

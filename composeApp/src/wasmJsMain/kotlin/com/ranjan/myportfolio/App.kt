@@ -27,14 +27,11 @@ import com.ranjan.myportfolio.presentation.theme.PortfolioDarkColorScheme
 import com.ranjan.myportfolio.presentation.theme.PortfolioLightColorScheme
 import com.ranjan.myportfolio.presentation.ui.*
 import com.ranjan.myportfolio.presentation.util.forwardScrollTo
-import kotlinx.browser.document
-import kotlinx.browser.window
 import kotlinx.coroutines.flow.distinctUntilChanged
 import myportfolio.composeapp.generated.resources.Res
 import myportfolio.composeapp.generated.resources.document_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import org.w3c.dom.HTMLAnchorElement
 
 @Composable
 fun App() {
@@ -44,7 +41,7 @@ fun App() {
 
     val documentTitle = stringResource(Res.string.document_title, portfolioState.profile.name)
     LaunchedEffect(documentTitle) {
-        document.title = documentTitle
+        viewModel.handleIntent(PortfolioIntent.UpdateDocumentTitle(documentTitle))
     }
 
     MaterialTheme(
@@ -75,8 +72,6 @@ fun App() {
             LaunchedEffect(viewModel, hasEmbeddedProfile, skillGroupsCount, experienceCount) {
                 viewModel.events.collect { event ->
                     when (event) {
-                        is UiEvent.OpenUrl -> window.open(event.url, "_blank")
-                        is UiEvent.DownloadResume -> triggerResumeDownload(event.url, event.fileName)
                         is UiEvent.ScrollToSection -> {
                             sharedScrollState.animateScrollToItem(
                                 SectionScrollMapper.sectionStartIndex(
@@ -215,15 +210,4 @@ fun App() {
             }
         }
     }
-}
-
-private fun triggerResumeDownload(url: String, fileName: String) {
-    val anchor = document.createElement("a") as HTMLAnchorElement
-    anchor.href = url
-    anchor.download = fileName
-    anchor.target = "_blank"
-    anchor.rel = "noopener"
-    document.body?.appendChild(anchor)
-    anchor.click()
-    document.body?.removeChild(anchor)
 }

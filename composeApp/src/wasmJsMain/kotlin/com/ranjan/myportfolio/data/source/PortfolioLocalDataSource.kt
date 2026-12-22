@@ -1,5 +1,6 @@
 package com.ranjan.myportfolio.data.source
 
+import androidx.compose.ui.graphics.Color
 import com.ranjan.myportfolio.domain.models.Article
 import com.ranjan.myportfolio.domain.models.ContactInfo
 import com.ranjan.myportfolio.domain.models.Education
@@ -13,6 +14,22 @@ import com.ranjan.myportfolio.domain.models.SkillCategory
 import com.ranjan.myportfolio.domain.models.SkillGroup
 import com.ranjan.myportfolio.domain.models.SkillIcon
 import com.ranjan.myportfolio.domain.models.SkillItem
+import compose.icons.FeatherIcons
+import compose.icons.feathericons.Activity
+import compose.icons.feathericons.Box
+import compose.icons.feathericons.Code
+import compose.icons.feathericons.Cpu
+import compose.icons.feathericons.Database
+import compose.icons.feathericons.GitBranch
+import compose.icons.feathericons.Globe
+import compose.icons.feathericons.Layers
+import compose.icons.feathericons.Layout
+import compose.icons.feathericons.Navigation
+import compose.icons.feathericons.Package
+import compose.icons.feathericons.Shield
+import compose.icons.feathericons.Sliders
+import compose.icons.feathericons.Zap
+import myportfolio.composeapp.generated.resources.*
 
 class PortfolioLocalDataSource {
 
@@ -53,63 +70,137 @@ class PortfolioLocalDataSource {
 
     private val skillGroups: List<SkillGroup> = listOf(
         SkillGroup(
-            category = SkillCategory.AI_TOOLS,
+            category = SkillCategory.LANGUAGES,
             items = listOf(
-                SkillItem(icon = SkillIcon.CURSOR, title = "Cursor", description = "AI Coding Assistant"),
-                SkillItem(icon = SkillIcon.CLAUDE_CODE, title = "Claude Code", description = "AI Coding Assistant"),
-                SkillItem(icon = SkillIcon.CLAUDE, title = "Claude", description = "AI Assistant"),
-                SkillItem(icon = SkillIcon.GEMINI, title = "Gemini", description = "AI Assistant")
+                SkillItem(title = "Kotlin", icon = SkillIcon.Resource(Res.drawable.kotlin)),
+                SkillItem(title = "Java", icon = SkillIcon.Resource(Res.drawable.java))
             )
         ),
         SkillGroup(
-            category = SkillCategory.DEVELOPMENT_TOOLS,
+            category = SkillCategory.KMP,
             items = listOf(
-                SkillItem(icon = SkillIcon.ANDROID_STUDIO, title = "Android Studio"),
-                SkillItem(icon = SkillIcon.INTELLIJ_IDEA, title = "IntelliJ IDEA"),
-                SkillItem(icon = SkillIcon.POSTMAN, title = "Postman"),
-                SkillItem(icon = SkillIcon.FIGMA, title = "Figma")
+                SkillItem(
+                    title = "Kotlin Multiplatform",
+                    icon = SkillIcon.Resource(Res.drawable.kotlinMultiplatformIcon)
+                ),
+                SkillItem(
+                    title = "Compose Multiplatform",
+                    icon = SkillIcon.Resource(Res.drawable.composeMultiplatformIcon)
+                ),
+                SkillItem(title = "commonMain", icon = SkillIcon.Vector(FeatherIcons.Layers, Color(0xFF58A6FF))),
+                SkillItem(title = "expect/actual", icon = SkillIcon.Vector(FeatherIcons.GitBranch, Color(0xFFBC8CFF))),
+                SkillItem(title = "SKIE", icon = SkillIcon.Vector(FeatherIcons.Code, Color(0xFF58A6FF))),
+                SkillItem(
+                    title = "Swift Package Manager",
+                    icon = SkillIcon.Vector(FeatherIcons.Package, Color(0xFF3FB950))
+                )
             )
         ),
         SkillGroup(
-            category = SkillCategory.VERSION_CONTROL,
+            category = SkillCategory.ANDROID,
             items = listOf(
-                SkillItem(icon = SkillIcon.GIT, title = "Git"),
-                SkillItem(icon = SkillIcon.GITHUB, title = "GitHub"),
-                SkillItem(icon = SkillIcon.BITBUCKET, title = "Bitbucket")
+                SkillItem(title = "Jetpack Compose", icon = SkillIcon.Resource(Res.drawable.jetpackcompose)),
+                SkillItem(title = "Android", icon = SkillIcon.Resource(Res.drawable.android)),
+                SkillItem(
+                    title = "Jetpack Navigation",
+                    icon = SkillIcon.Vector(FeatherIcons.Navigation, Color(0xFF58A6FF))
+                ),
+                SkillItem(title = "WorkManager", icon = SkillIcon.Vector(FeatherIcons.Zap, Color(0xFFE3B341))),
+                SkillItem(title = "Jetpack Glance", icon = SkillIcon.Vector(FeatherIcons.Layout, Color(0xFF3FB950))),
+                SkillItem(title = "Google Pay SDK", icon = SkillIcon.Vector(FeatherIcons.Shield, Color(0xFFF0883E)))
             )
         ),
         SkillGroup(
-            category = SkillCategory.DATABASES,
+            category = SkillCategory.ARCHITECTURE,
             items = listOf(
-                SkillItem(icon = SkillIcon.ANDROID, title = "SQLDelight"),
-                SkillItem(icon = SkillIcon.ANDROID, title = "Room"),
-                SkillItem(icon = SkillIcon.SQLITE, title = "SQLite")
+                SkillItem(
+                    title = "Clean Architecture",
+                    icon = SkillIcon.Vector(FeatherIcons.Layers, Color(0xFF58A6FF))
+                ),
+                SkillItem(title = "MVVM", icon = SkillIcon.Vector(FeatherIcons.Cpu, Color(0xFFBC8CFF))),
+                SkillItem(title = "MVI", icon = SkillIcon.Vector(FeatherIcons.Activity, Color(0xFFE3B341))),
+                SkillItem(title = "Multi-Module", icon = SkillIcon.Vector(FeatherIcons.Box, Color(0xFFBC8CFF))),
+                SkillItem(title = "Coroutines", icon = SkillIcon.Vector(FeatherIcons.Zap, Color(0xFFE3B341))),
+                SkillItem(title = "Flow", icon = SkillIcon.Vector(FeatherIcons.GitBranch, Color(0xFF58A6FF))),
+                SkillItem(title = "SDK Design", icon = SkillIcon.Vector(FeatherIcons.Sliders, Color(0xFFF0883E)))
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.DEPENDENCY_INJECTION,
+            items = listOf(
+                SkillItem(title = "Koin", icon = SkillIcon.Vector(FeatherIcons.Package, Color(0xFF58A6FF))),
+                SkillItem(title = "Hilt", icon = SkillIcon.Vector(FeatherIcons.Package, Color(0xFF3FB950))),
+                SkillItem(title = "Dagger", icon = SkillIcon.Vector(FeatherIcons.Box, Color(0xFFBC8CFF)))
             )
         ),
         SkillGroup(
             category = SkillCategory.BACKEND,
             items = listOf(
-                SkillItem(icon = SkillIcon.KTOR, title = "Ktor (Client & Server)"),
-                SkillItem(icon = SkillIcon.FIREBASE, title = "Firebase"),
-                SkillItem(icon = SkillIcon.AUTH0, title = "Auth0")
+                SkillItem(title = "Ktor (Client & Server)", icon = SkillIcon.Resource(Res.drawable.ktor)),
+                SkillItem(title = "Retrofit", icon = SkillIcon.Vector(FeatherIcons.Globe, Color(0xFF58A6FF))),
+                SkillItem(
+                    title = "Kotlinx Serialization",
+                    icon = SkillIcon.Vector(FeatherIcons.Code, Color(0xFFBC8CFF))
+                ),
+                SkillItem(title = "RESTful APIs", icon = SkillIcon.Vector(FeatherIcons.Activity, Color(0xFF3FB950))),
+                SkillItem(title = "Firebase", icon = SkillIcon.Resource(Res.drawable.firebase)),
+                SkillItem(title = "Auth0", icon = SkillIcon.Resource(Res.drawable.auth0))
             )
         ),
         SkillGroup(
-            category = SkillCategory.MOBILE,
+            category = SkillCategory.DATABASES,
             items = listOf(
-                SkillItem(icon = SkillIcon.ANDROID, title = "Android"),
-                SkillItem(icon = SkillIcon.KOTLIN_MULTIPLATFORM, title = "Kotlin Multiplatform"),
-                SkillItem(icon = SkillIcon.JETPACK_COMPOSE, title = "Jetpack Compose"),
-                SkillItem(icon = SkillIcon.COMPOSE_MULTIPLATFORM, title = "Compose Multiplatform"),
-                SkillItem(icon = SkillIcon.KOTLIN_MULTIPLATFORM, title = "SKIE")
+                SkillItem(title = "SQLDelight", icon = SkillIcon.Vector(FeatherIcons.Database, Color(0xFF58A6FF))),
+                SkillItem(title = "Room", icon = SkillIcon.Vector(FeatherIcons.Database, Color(0xFF3FB950))),
+                SkillItem(title = "SQLite", icon = SkillIcon.Resource(Res.drawable.sqlite))
             )
         ),
         SkillGroup(
-            category = SkillCategory.LANGUAGES,
+            category = SkillCategory.DEVELOPMENT_TOOLS,
             items = listOf(
-                SkillItem(icon = SkillIcon.KOTLIN, title = "Kotlin"),
-                SkillItem(icon = SkillIcon.JAVA, title = "Java"),
-                SkillItem(icon = SkillIcon.KOTLIN, title = "Swift (KMP Interop)")
+                SkillItem(title = "Android Studio", icon = SkillIcon.Resource(Res.drawable.androidstudio)),
+                SkillItem(title = "IntelliJ IDEA", icon = SkillIcon.Resource(Res.drawable.intellijidea)),
+                SkillItem(title = "Postman", icon = SkillIcon.Resource(Res.drawable.postman)),
+                SkillItem(title = "Charles Proxy", icon = SkillIcon.Vector(FeatherIcons.Shield, Color(0xFFF0883E))),
+                SkillItem(title = "Figma", icon = SkillIcon.Resource(Res.drawable.figma))
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.VERSION_CONTROL,
+            items = listOf(
+                SkillItem(title = "Git", icon = SkillIcon.Resource(Res.drawable.git)),
+                SkillItem(title = "GitHub", icon = SkillIcon.Resource(Res.drawable.github)),
+                SkillItem(title = "Bitbucket", icon = SkillIcon.Resource(Res.drawable.bitbucket))
+            )
+        ),
+        SkillGroup(
+            category = SkillCategory.AI_TOOLS,
+            items = listOf(
+                SkillItem(
+                    title = "Claude Code",
+                    icon = SkillIcon.Resource(Res.drawable.claudecode),
+                    description = "AI Coding Assistant"
+                ),
+                SkillItem(
+                    title = "Antigravity",
+                    icon = SkillIcon.Resource(Res.drawable.antigravity),
+                    description = "AI Assistant"
+                ),
+                SkillItem(
+                    title = "Cursor",
+                    icon = SkillIcon.Resource(Res.drawable.cursor),
+                    description = "AI Coding Assistant"
+                ),
+                SkillItem(
+                    title = "Claude",
+                    icon = SkillIcon.Resource(Res.drawable.claude),
+                    description = "AI Assistant"
+                ),
+                SkillItem(
+                    title = "Gemini",
+                    icon = SkillIcon.Resource(Res.drawable.googlegemini),
+                    description = "AI Assistant"
+                )
             )
         )
     )
@@ -118,7 +209,16 @@ class PortfolioLocalDataSource {
         Project(
             title = "Somiq - Cross-Platform Chat App",
             description = "Multi-platform chat application targeting Android, iOS, and Desktop from a single Kotlin codebase. Structured shared business logic, networking, and persistence in commonMain with platform bridges in androidMain, iosMain, and desktopMain, backed by a custom Ktor Server.",
-            technologies = listOf("Kotlin Multiplatform", "Compose Multiplatform", "SKIE", "Ktor", "SQLDelight", "Koin", "Coroutines", "Flow"),
+            technologies = listOf(
+                "Kotlin Multiplatform",
+                "Compose Multiplatform",
+                "SKIE",
+                "Ktor",
+                "SQLDelight",
+                "Koin",
+                "Coroutines",
+                "Flow"
+            ),
             link = "https://github.com/RANZN/Somiq",
             imageUrl = null
         ),
@@ -132,7 +232,16 @@ class PortfolioLocalDataSource {
         Project(
             title = "Third Bridge",
             description = "Research and expert-network platform connecting investors and business leaders with industry experts. Led end-to-end XML-to-Jetpack Compose migration, Clean Architecture redesign, KMP module migration, and reduced app load time by 15%.",
-            technologies = listOf("Kotlin", "Android", "Jetpack Compose", "Kotlin Multiplatform", "Clean Architecture", "MVVM", "Coroutines", "Flow"),
+            technologies = listOf(
+                "Kotlin",
+                "Android",
+                "Jetpack Compose",
+                "Kotlin Multiplatform",
+                "Clean Architecture",
+                "MVVM",
+                "Coroutines",
+                "Flow"
+            ),
             link = "https://play.google.com/store/apps/details?id=com.thirdbridge.forum",
             imageUrl = null
         ),
@@ -167,7 +276,14 @@ class PortfolioLocalDataSource {
         Project(
             title = "Adoro - Social Media App",
             description = "A social app with a feed featuring like, comment, and share, real-time group chat with push notifications, local meme-template storage for quick reuse, and a referral system rewarding users with in-app credits.",
-            technologies = listOf("Kotlin", "Android", "Firebase", "Real-time", "Push Notifications", "Jetpack Compose"),
+            technologies = listOf(
+                "Kotlin",
+                "Android",
+                "Firebase",
+                "Real-time",
+                "Push Notifications",
+                "Jetpack Compose"
+            ),
             link = "",
             imageUrl = null
         ),

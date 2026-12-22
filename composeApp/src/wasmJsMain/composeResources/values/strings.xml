@@ -36,13 +36,16 @@
 
     <!-- Skills / Tools Section -->
     <string name="section_tools">Premium Tools</string>
-    <string name="tools_ai">AI Tools</string>
+    <string name="tools_languages">Languages</string>
+    <string name="tools_kmp">Cross-Platform (KMP / CMP)</string>
+    <string name="tools_android">Android Development</string>
+    <string name="tools_architecture">Architecture &amp; Async</string>
+    <string name="tools_di">Dependency Injection</string>
+    <string name="tools_backend">Networking &amp; Backend</string>
+    <string name="tools_databases">Databases &amp; Persistence</string>
     <string name="tools_development">Development Tools</string>
     <string name="tools_version_control">Version Control</string>
-    <string name="tools_databases">Databases</string>
-    <string name="tools_backend">Backend</string>
-    <string name="tools_mobile">Mobile</string>
-    <string name="tools_languages">Languages</string>
+    <string name="tools_ai">AI Tools</string>
 
     <!-- Projects Section -->
     <string name="section_projects">Recent Projects</string>

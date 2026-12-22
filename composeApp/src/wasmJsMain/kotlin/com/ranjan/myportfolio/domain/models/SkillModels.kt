@@ -1,37 +1,25 @@
 package com.ranjan.myportfolio.domain.models
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import org.jetbrains.compose.resources.DrawableResource
+
 enum class SkillCategory {
-    AI_TOOLS,
+    LANGUAGES,
+    KMP,
+    ANDROID,
+    ARCHITECTURE,
+    DEPENDENCY_INJECTION,
+    BACKEND,
+    DATABASES,
     DEVELOPMENT_TOOLS,
     VERSION_CONTROL,
-    DATABASES,
-    BACKEND,
-    MOBILE,
-    LANGUAGES
+    AI_TOOLS
 }
 
-enum class SkillIcon {
-    KOTLIN,
-    JAVA,
-    ANDROID,
-    KOTLIN_MULTIPLATFORM,
-    JETPACK_COMPOSE,
-    COMPOSE_MULTIPLATFORM,
-    KTOR,
-    FIREBASE,
-    AUTH0,
-    SQLITE,
-    GIT,
-    GITHUB,
-    BITBUCKET,
-    ANDROID_STUDIO,
-    INTELLIJ_IDEA,
-    POSTMAN,
-    FIGMA,
-    CURSOR,
-    CLAUDE_CODE,
-    CLAUDE,
-    GEMINI
+sealed interface SkillIcon {
+    data class Resource(val drawableRes: DrawableResource) : SkillIcon
+    data class Vector(val imageVector: ImageVector, val tintColor: Color) : SkillIcon
 }
 
 data class SkillItem(
