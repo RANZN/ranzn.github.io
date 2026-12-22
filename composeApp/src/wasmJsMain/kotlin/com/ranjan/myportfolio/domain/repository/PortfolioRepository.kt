@@ -6,6 +6,7 @@ import com.ranjan.myportfolio.domain.models.ResumeDocument
 
 interface PortfolioRepository {
     fun getPortfolioOverview(): PortfolioOverview
-    suspend fun getArticles(): Result<List<Article>>
+    fun getFeaturedArticles(): List<Article>
+    suspend fun getLiveArticles(): Result<List<Article>>
     fun getResumeDocument(): ResumeDocument
 }

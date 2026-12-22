@@ -60,10 +60,9 @@ sealed class PortfolioIntent {
     data class SetSidebarCollapsed(val collapsed: Boolean) : PortfolioIntent()
     data class SelectSection(val section: NavigationSection) : PortfolioIntent()
     data class OnVisibleSectionChanged(val section: NavigationSection) : PortfolioIntent()
+    data class UpdateDocumentTitle(val title: String) : PortfolioIntent()
 }
 
 sealed interface UiEvent {
-    data class OpenUrl(val url: String) : UiEvent
-    data class DownloadResume(val url: String, val fileName: String) : UiEvent
     data class ScrollToSection(val section: NavigationSection) : UiEvent
 }
