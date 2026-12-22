@@ -1,9 +1,5 @@
-package com.ranjan.myportfolio.data.models
+package com.ranjan.myportfolio.domain.models
 
-import androidx.compose.runtime.Immutable
-
-
-@Immutable
 data class Experience(
     val company: String,
     val role: String,

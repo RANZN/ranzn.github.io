@@ -11,9 +11,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ranjan.myportfolio.presentation.design.DesignSystem
 import myportfolio.composeapp.generated.resources.Res
+import myportfolio.composeapp.generated.resources.action_dismiss
+import myportfolio.composeapp.generated.resources.action_retry
 import myportfolio.composeapp.generated.resources.alert_circle
+import myportfolio.composeapp.generated.resources.cd_error
+import myportfolio.composeapp.generated.resources.error_title
+import myportfolio.composeapp.generated.resources.loading
 import myportfolio.composeapp.generated.resources.refresh_cw
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
@@ -42,7 +48,7 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Loading...",
+                text = stringResource(Res.string.loading),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -78,13 +84,13 @@ fun ErrorScreen(
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.alert_circle),
-                    contentDescription = "Error",
+                    contentDescription = stringResource(Res.string.cd_error),
                     modifier = Modifier.size(48.dp),
                     tint = MaterialTheme.colorScheme.error
                 )
 
                 Text(
-                    text = "Oops! Something went wrong",
+                    text = stringResource(Res.string.error_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.error,
                     fontWeight = FontWeight.Bold
@@ -105,7 +111,7 @@ fun ErrorScreen(
                         modifier = Modifier.weight(1f),
                         shape = DesignSystem.Cards.shape
                     ) {
-                        Text("Dismiss")
+                        Text(stringResource(Res.string.action_dismiss))
                     }
                     Button(
                         onClick = onRetry,
@@ -114,11 +120,11 @@ fun ErrorScreen(
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.refresh_cw),
-                            contentDescription = "Retry",
+                            contentDescription = stringResource(Res.string.action_retry),
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(DesignSystem.Spacing.xs))
-                        Text("Retry")
+                        Text(stringResource(Res.string.action_retry))
                     }
                 }
             }

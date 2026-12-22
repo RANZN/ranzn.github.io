@@ -1,6 +1,7 @@
 package com.ranjan.myportfolio.navigation
 
-import com.ranjan.myportfolio.data.models.NavigationSection
+import com.ranjan.myportfolio.domain.models.NavigationSection
+import com.ranjan.myportfolio.domain.navigation.NavigationManager
 import kotlinx.browser.window
 import org.w3c.dom.events.Event
 
@@ -9,11 +10,10 @@ import org.w3c.dom.events.Event
  * Handles URL hash-based navigation for web platform
  */
 class BrowserNavigationManager : NavigationManager {
-    
+
     private var navigationListener: ((NavigationSection) -> Unit)? = null
     private val popStateHandler: (Event) -> Unit = {
-        val section = getCurrentSection()
-        navigationListener?.invoke(section)
+        navigationListener?.invoke(getCurrentSection())
     }
 
     override fun getCurrentSection(): NavigationSection {
@@ -26,7 +26,7 @@ class BrowserNavigationManager : NavigationManager {
     }
 
     override fun updateUrl(section: NavigationSection) {
-        val newUrl = "${window.location.pathname}#${section.title}"
+        val newUrl = "${window.location.pathname}#${section.slug}"
         window.history.pushState(null, "", newUrl)
     }
 
@@ -40,4 +40,3 @@ class BrowserNavigationManager : NavigationManager {
         navigationListener = null
     }
 }
-

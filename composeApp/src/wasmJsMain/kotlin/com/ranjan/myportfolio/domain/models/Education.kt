@@ -1,8 +1,5 @@
-package com.ranjan.myportfolio.data.models
+package com.ranjan.myportfolio.domain.models
 
-import kotlinx.serialization.Serializable
-
-@Serializable
 data class Education(
     val degree: String,
     val institution: String,

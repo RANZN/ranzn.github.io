@@ -1,15 +1,11 @@
 package com.ranjan.myportfolio.domain.repository
 
-import com.ranjan.myportfolio.data.models.*
-import kotlinx.collections.immutable.PersistentList
+import com.ranjan.myportfolio.domain.models.Article
+import com.ranjan.myportfolio.domain.models.PortfolioOverview
+import com.ranjan.myportfolio.domain.models.ResumeDocument
 
 interface PortfolioRepository {
-    fun getProfile(): Profile
-    suspend fun getSkills(): List<FeaturedItem>
-    suspend fun getProjects(): PersistentList<Project>
+    fun getPortfolioOverview(): PortfolioOverview
     suspend fun getArticles(): Result<List<Article>>
-    fun getEducation(): PersistentList<Education>
-    fun getContactInfo(): ContactInfo
-    fun getNavigationSections(): List<NavigationSection>
-    fun getExperience(): PersistentList<Experience>
+    fun getResumeDocument(): ResumeDocument
 }

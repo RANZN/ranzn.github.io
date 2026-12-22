@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="document_title">%1$s | Kotlin Multiplatform &amp; Senior Android Developer</string>
+    <string name="nav_header_title">Navigation</string>
+    <string name="nav_about">About</string>
+    <string name="nav_skills">Skills</string>
+    <string name="nav_experience">Experience</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_articles">Articles</string>
+    <string name="nav_education">Education</string>
+    <string name="nav_contact">Contact</string>
+    <string name="label_dark_mode">Dark Mode</string>
+    <string name="cd_toggle_dark_mode">Toggle Dark Mode</string>
+    <string name="cd_light_mode">Light Mode</string>
+    <string name="cd_dark_mode">Dark Mode</string>
+    <string name="cd_expand">Expand</string>
+    <string name="cd_collapse">Collapse</string>
+
+    <!-- Common States -->
+    <string name="loading">Loading...</string>
+    <string name="error_title">Oops! Something went wrong</string>
+    <string name="cd_error">Error</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_retry">Retry</string>
+
+    <!-- Profile -->
+    <string name="availability_status">Immediate Joiner • Remote / PAN India</string>
+    <string name="cd_profile_picture">Profile Picture</string>
+    <string name="action_download_resume">Download Resume</string>
+
+    <!-- About Section -->
+    <string name="about_highlight_android">5+ Yrs Production Android</string>
+    <string name="about_highlight_kmp">2 Yrs KMP &amp; CMP</string>
+    <string name="about_highlight_fintech">FinTech SDKs &amp; Security</string>
+
+    <!-- Skills / Tools Section -->
+    <string name="section_tools">Premium Tools</string>
+    <string name="tools_ai">AI Tools</string>
+    <string name="tools_development">Development Tools</string>
+    <string name="tools_version_control">Version Control</string>
+    <string name="tools_databases">Databases</string>
+    <string name="tools_backend">Backend</string>
+    <string name="tools_mobile">Mobile</string>
+    <string name="tools_languages">Languages</string>
+
+    <!-- Projects Section -->
+    <string name="section_projects">Recent Projects</string>
+    <string name="projects_badge">%1$s Projects</string>
+    <string name="link_github">GitHub</string>
+    <string name="link_play_store">Play Store</string>
+    <string name="link_docs">Docs</string>
+    <string name="link_view">View</string>
+    <string name="cd_open_link">Open %1$s</string>
+    <string name="badge_production">Production</string>
+
+    <!-- Experience Section -->
+    <string name="section_experience">Experience</string>
+    <string name="experience_badge">5+ Years</string>
+    <string name="label_present">Present</string>
+    <string name="label_technologies">Technologies</string>
+    <string name="label_highlights">Highlights</string>
+    <string name="cd_experience">Experience</string>
+
+    <!-- Articles Section -->
+    <string name="section_articles">Articles</string>
+    <string name="articles_badge">Medium</string>
+    <string name="articles_error_more">Failed to load live feed — Check All Articles on Medium</string>
+    <string name="articles_view_all">Check All Articles on Medium</string>
+    <string name="action_read">Read</string>
+    <string name="cd_read_article">Read article</string>
+
+    <!-- Education Section -->
+    <string name="section_education">Education</string>
+    <string name="cd_education">Education</string>
+    <string name="label_gpa">GPA: %1$s</string>
+
+    <!-- Contact Section -->
+    <string name="section_contact">Contact Me</string>
+    <string name="contact_headline">Let's work together!</string>
+    <string name="contact_subtitle">I'm always interested in new opportunities and exciting projects. Feel free to reach out!</string>
+    <string name="contact_email">Email</string>
+    <string name="contact_linkedin">LinkedIn</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_twitter">Twitter</string>
+    <string name="contact_medium">Medium</string>
+    <string name="contact_resume_pdf">Resume (PDF)</string>
+</resources>

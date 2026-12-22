@@ -1,62 +1,34 @@
 package com.ranjan.myportfolio.data.repository
 
-import com.ranjan.myportfolio.UserData
-import com.ranjan.myportfolio.data.models.*
+import com.ranjan.myportfolio.data.source.PortfolioLocalDataSource
+import com.ranjan.myportfolio.domain.models.Article
+import com.ranjan.myportfolio.domain.models.PortfolioOverview
+import com.ranjan.myportfolio.domain.models.ResumeDocument
 import com.ranjan.myportfolio.domain.repository.PortfolioRepository
-import kotlinx.collections.immutable.PersistentList
 
 class PortfolioRepositoryImpl(
+    private val localDataSource: PortfolioLocalDataSource,
     private val articlesRepository: ArticlesRepository
 ) : PortfolioRepository {
 
-    override fun getProfile(): Profile {
-        return Profile(
-            name = UserData.NAME,
-            title = UserData.JOB_TITLE,
-            profileImageRes = UserData.PROFILE,
-            aboutDescription = UserData.ABOUT_DESCRIPTION
-        )
+    override fun getPortfolioOverview(): PortfolioOverview = localDataSource.getPortfolioOverview()
+
+    override suspend fun getArticles(): Result<List<Article>> {
+        val featured = localDataSource.getFeaturedArticles()
+        val fetched = runCatching {
+            articlesRepository.fetchArticles(localDataSource.mediumUsername)
+        }.onFailure {
+            println("Error fetching articles: ${it.message}")
+        }.getOrDefault(emptyList())
+
+        if (fetched.isEmpty()) {
+            return Result.success(featured)
+        }
+
+        val featuredUrls = featured.map { it.link.substringBefore("?") }.toSet()
+        val extraLive = fetched.filterNot { it.link.substringBefore("?") in featuredUrls }
+        return Result.success(featured + extraLive)
     }
 
-    override suspend fun getSkills(): List<FeaturedItem> = listOf(
-        UserData.LANGUAGES,
-        UserData.MOBILE,
-        UserData.ARCHITECTURE,
-        UserData.BACKEND,
-        UserData.DATABASES,
-        UserData.DEPENDENCY_INJECTION,
-        UserData.VERSION_CONTROL,
-        UserData.DEVELOPMENT_TOOLS,
-        UserData.AI_TOOLS,
-    ).flatten()
-
-    override suspend fun getProjects(): PersistentList<Project> {
-        return UserData.PROJECTS
-    }
-
-    override suspend fun getArticles(): Result<List<Article>> = runCatching {
-        Result.success(articlesRepository.fetchArticles(UserData.MEDIUM_USERNAME))
-    }.onFailure {
-        print("Error fetching articles: ${it.message}")
-    }.getOrElse { Result.failure(Exception("Unknown error")) }
-
-    override fun getEducation(): PersistentList<Education> {
-        return UserData.EDUCATION
-    }
-
-    override fun getContactInfo(): ContactInfo {
-        return ContactInfo(
-            email = UserData.EMAIL,
-            linkedin = UserData.LINKEDIN_LINK,
-            github = UserData.GITHUB_LINK,
-            phone = UserData.CONTACT,
-            medium = UserData.MEDIUM_LINK
-        )
-    }
-
-    override fun getNavigationSections(): List<NavigationSection> {
-        return NavigationSection.entries
-    }
-
-    override fun getExperience(): PersistentList<Experience> = UserData.EXPERIENCE
+    override fun getResumeDocument(): ResumeDocument = localDataSource.getResumeDocument()
 }
