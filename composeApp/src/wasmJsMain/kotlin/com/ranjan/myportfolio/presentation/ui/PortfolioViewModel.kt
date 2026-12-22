@@ -2,6 +2,8 @@ package com.ranjan.myportfolio.presentation.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ranjan.myportfolio.UserData
+import com.ranjan.myportfolio.data.models.ContactInfo
 import com.ranjan.myportfolio.domain.repository.PortfolioRepository
 import com.ranjan.myportfolio.navigation.NavigationManager
 import compose.icons.SimpleIcons
@@ -9,6 +11,7 @@ import compose.icons.simpleicons.Github
 import compose.icons.simpleicons.Linkedin
 import compose.icons.simpleicons.Medium
 import compose.icons.simpleicons.Twitter
+import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.*
@@ -24,13 +27,23 @@ class PortfolioViewModel(
     private val navigationManager: NavigationManager
 ) : ViewModel() {
 
+    private val initialContactInfo = repository.getContactInfo()
+
     private val _uiState = MutableStateFlow(
         PortfolioUiState(
             portfolioState = PortfolioState(
                 profile = repository.getProfile(),
+                mediaPlatforms = buildSocialMediaPlatforms(initialContactInfo),
+                projects = UserData.PROJECTS,
+                articlesState = ArticlesState.Success(
+                    UserData.FEATURED_ARTICLES,
+                    initialContactInfo.medium
+                ),
                 education = repository.getEducation(),
+                contactInfo = initialContactInfo,
                 experience = repository.getExperience(),
-            )
+            ),
+            isLoading = false
         )
     )
     val uiState: StateFlow<PortfolioUiState> = _uiState.asStateFlow()
@@ -57,50 +70,18 @@ class PortfolioViewModel(
     }
 
     private fun loadPortfolioData() {
-        _uiState.update { it.copy(isLoading = true, error = null) }
-
+        // Launch static data loading and live Medium RSS fetch concurrently without blocking initial render
         viewModelScope.launch {
-            try {
-                val skillsDeferred = async { repository.getSkills() }
-                val projectsDeferred = async { repository.getProjects() }
-                val contactInfoDeferred = async { repository.getContactInfo() }
+            val skillsDeferred = async { repository.getSkills() }
+            val projectsDeferred = async { repository.getProjects() }
+            val contactInfoDeferred = async { repository.getContactInfo() }
+            val articlesDeferred = async { repository.getArticles() }
 
+            try {
                 val skills = skillsDeferred.await()
                 val projects = projectsDeferred.await()
                 val contactInfo = contactInfoDeferred.await()
-
-                val socialMediaPlatforms = buildList {
-                    add(
-                        SocialMediaPlatform(
-                            icon = SimpleIcons.Linkedin,
-                            label = "LinkedIn",
-                            url = contactInfo.linkedin
-                        )
-                    )
-                    add(
-                        SocialMediaPlatform(
-                            icon = SimpleIcons.Medium,
-                            label = "Medium",
-                            url = contactInfo.medium
-                        )
-                    )
-                    contactInfo.twitter?.let { twitterUrl ->
-                        add(
-                            SocialMediaPlatform(
-                                icon = SimpleIcons.Twitter,
-                                label = "Twitter",
-                                url = twitterUrl
-                            )
-                        )
-                    }
-                    add(
-                        SocialMediaPlatform(
-                            icon = SimpleIcons.Github,
-                            label = "GitHub",
-                            url = contactInfo.github
-                        )
-                    )
-                }.toPersistentList()
+                val socialMediaPlatforms = buildSocialMediaPlatforms(contactInfo)
 
                 _uiState.update {
                     it.copy(
@@ -114,7 +95,6 @@ class PortfolioViewModel(
                         error = null
                     )
                 }
-                loadArticles()
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
@@ -123,33 +103,73 @@ class PortfolioViewModel(
                     )
                 }
             }
-        }
-    }
 
-    private fun loadArticles() {
-        val mediumUrl = uiState.value.portfolioState.contactInfo.medium
-        viewModelScope.launch {
-            repository.getArticles()
+            val mediumUrl = _uiState.value.portfolioState.contactInfo.medium
+            articlesDeferred.await()
                 .onSuccess { articles ->
-                    _uiState.update {
-                        it.copy(
-                            portfolioState = it.portfolioState.copy(
-                                articlesState = ArticlesState.Success(
-                                    articles.take(5).toPersistentList(),
-                                    mediumUrl
+                    if (articles.isNotEmpty()) {
+                        _uiState.update {
+                            it.copy(
+                                portfolioState = it.portfolioState.copy(
+                                    articlesState = ArticlesState.Success(
+                                        articles.take(4).toPersistentList(),
+                                        mediumUrl
+                                    )
                                 )
                             )
-                        )
+                        }
                     }
-                }.onFailure {
-                    _uiState.update {
-                        it.copy(
-                            portfolioState = it.portfolioState.copy(articlesState = ArticlesState.Error(mediumUrl))
+                }
+                .onFailure {
+                    // Keep pre-populated featured articles visible if network feed fails
+                    _uiState.update { state ->
+                        val currentArticles = state.portfolioState.articlesState
+                        val nextState = if (currentArticles is ArticlesState.Success) {
+                            currentArticles
+                        } else {
+                            ArticlesState.Success(UserData.FEATURED_ARTICLES, mediumUrl)
+                        }
+                        state.copy(
+                            portfolioState = state.portfolioState.copy(articlesState = nextState)
                         )
                     }
                 }
         }
     }
+
+    private fun buildSocialMediaPlatforms(contactInfo: ContactInfo): PersistentList<SocialMediaPlatform> =
+        buildList {
+            add(
+                SocialMediaPlatform(
+                    icon = SimpleIcons.Linkedin,
+                    label = "LinkedIn",
+                    url = contactInfo.linkedin
+                )
+            )
+            add(
+                SocialMediaPlatform(
+                    icon = SimpleIcons.Medium,
+                    label = "Medium",
+                    url = contactInfo.medium
+                )
+            )
+            contactInfo.twitter?.let { twitterUrl ->
+                add(
+                    SocialMediaPlatform(
+                        icon = SimpleIcons.Twitter,
+                        label = "Twitter",
+                        url = twitterUrl
+                    )
+                )
+            }
+            add(
+                SocialMediaPlatform(
+                    icon = SimpleIcons.Github,
+                    label = "GitHub",
+                    url = contactInfo.github
+                )
+            )
+        }.toPersistentList()
 
     private fun toggleDarkMode() {
         _uiState.update { it.copy(isDarkMode = !it.isDarkMode) }
@@ -168,6 +188,12 @@ class PortfolioViewModel(
             viewModelScope.launch {
                 _events.emit(UiEvent.OpenUrl(url))
             }
+        }
+    }
+
+    fun downloadResume() {
+        viewModelScope.launch {
+            _events.emit(UiEvent.DownloadResume(UserData.RESUME_FILE, UserData.RESUME_FILE))
         }
     }
 }

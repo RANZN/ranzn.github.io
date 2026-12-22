@@ -2,6 +2,7 @@ package com.ranjan.myportfolio.data.repository
 
 import com.ranjan.myportfolio.UserData
 import com.ranjan.myportfolio.data.models.*
+import com.ranjan.myportfolio.domain.models.Article
 import com.ranjan.myportfolio.domain.repository.PortfolioRepository
 import kotlinx.collections.immutable.PersistentList
 
@@ -34,11 +35,23 @@ class PortfolioRepositoryImpl(
         return UserData.PROJECTS
     }
 
-    override suspend fun getArticles(): Result<List<Article>> = runCatching {
-        Result.success(articlesRepository.fetchArticles(UserData.MEDIUM_USERNAME))
-    }.onFailure {
-        print("Error fetching articles: ${it.message}")
-    }.getOrElse { Result.failure(Exception("Unknown error")) }
+    override suspend fun getArticles(): Result<List<Article>> {
+        val fetched = runCatching {
+            articlesRepository.fetchArticles(UserData.MEDIUM_USERNAME)
+        }.onFailure {
+            println("Error fetching articles: ${it.message}")
+        }.getOrDefault(emptyList())
+
+        if (fetched.isEmpty()) {
+            return Result.success(UserData.FEATURED_ARTICLES)
+        }
+
+        // Keep highlighted recruiter articles visible while surfacing any newer live Medium posts
+        val featuredUrls = UserData.FEATURED_ARTICLES.map { it.link.substringBefore("?") }.toSet()
+        val extraLive = fetched.filterNot { it.link.substringBefore("?") in featuredUrls }
+        val combined = (UserData.FEATURED_ARTICLES + extraLive).take(4)
+        return Result.success(combined)
+    }
 
     override fun getEducation(): PersistentList<Education> {
         return UserData.EDUCATION

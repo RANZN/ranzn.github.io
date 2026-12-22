@@ -1,6 +1,7 @@
 package com.ranjan.myportfolio.domain.repository
 
 import com.ranjan.myportfolio.data.models.*
+import com.ranjan.myportfolio.domain.models.Article
 import kotlinx.collections.immutable.PersistentList
 
 interface PortfolioRepository {

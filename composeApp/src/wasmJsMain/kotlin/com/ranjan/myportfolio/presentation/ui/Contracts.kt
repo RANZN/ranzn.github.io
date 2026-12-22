@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.ranjan.myportfolio.data.models.*
+import com.ranjan.myportfolio.domain.models.Article
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -52,4 +53,5 @@ sealed class PortfolioIntent {
 
 sealed interface UiEvent {
     data class OpenUrl(val url: String) : UiEvent
+    data class DownloadResume(val url: String, val fileName: String) : UiEvent
 }

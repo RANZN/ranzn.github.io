@@ -6,6 +6,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
@@ -17,6 +18,14 @@ fun SocialMediaButton(
     onClick: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    val iconTint = when (label.lowercase()) {
+        "linkedin" -> Color(0xFF0A66C2)
+        "github" -> Color(0xFF6E5494)
+        "medium" -> Color(0xFF1A8917)
+        "twitter" -> Color(0xFF1DA1F2)
+        else -> Color(0xFF0969DA)
+    }
+
     IconButton(
         onClick = { onClick(url) },
         modifier = modifier.height(56.dp),
@@ -24,7 +33,8 @@ fun SocialMediaButton(
         Icon(
             imageVector = icon,
             contentDescription = label,
-            modifier = Modifier.size(20.dp)
+            tint = iconTint,
+            modifier = Modifier.size(22.dp)
         )
     }
 }

@@ -21,7 +21,7 @@ fun RssItem.toArticle() : Article{
         description = (this.description.takeIf(String::isNotBlank) ?: this.content)
             .stripHtml()
             .let { text ->
-                if (text.length > 50) "${text.take(50)}..." else text
+                if (text.length > 140) "${text.take(140)}..." else text
             },
         pubDate = this.pubDate,
         categories = this.categories

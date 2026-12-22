@@ -53,7 +53,7 @@ private fun ToolChip(item: FeaturedItem) {
 
     Surface(
         shape = RoundedCornerShape(10),
-        color = MaterialTheme.colorScheme.inverseSurface,
+        color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
     ) {
         Column(
@@ -70,7 +70,7 @@ private fun ToolChip(item: FeaturedItem) {
                 text = title,
                 modifier = Modifier,
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.background
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }

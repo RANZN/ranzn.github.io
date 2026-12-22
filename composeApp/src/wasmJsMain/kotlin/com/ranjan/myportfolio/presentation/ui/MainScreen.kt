@@ -21,6 +21,7 @@ import com.ranjan.myportfolio.presentation.design.DesignSystem
 fun MainContent(
     portfolioState: PortfolioState,
     onClick: (String) -> Unit = {},
+    onDownloadResume: () -> Unit = {},
     modifier: Modifier = Modifier,
     isLargeScreen: Boolean,
     scrollState: LazyListState = rememberLazyListState()
@@ -41,6 +42,7 @@ fun MainContent(
                 mediaPlatforms = portfolioState.mediaPlatforms,
                 modifier = Modifier,
                 onPlatformClick = onClick,
+                onDownloadResume = onDownloadResume,
             )
         }
         item(key = NavigationSection.ABOUT) {
@@ -117,7 +119,7 @@ fun MainContent(
 
         item(NavigationSection.EXPERIENCE) {
             SectionTitle(
-                line1 = "4 Years of",
+                line1 = "5+ Years of",
                 line2 = "EXPERIENCE"
             )
         }
@@ -145,6 +147,7 @@ fun MainContent(
             ContactSection(
                 contactInfo = portfolioState.contactInfo,
                 onClick = onClick,
+                onDownloadResume = onDownloadResume,
                 isLargeScreen = isLargeScreen
             )
         }

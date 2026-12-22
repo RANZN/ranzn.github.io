@@ -22,6 +22,7 @@ import com.ranjan.myportfolio.presentation.util.forwardScrollTo
 import kotlinx.browser.document
 import kotlinx.browser.window
 import org.koin.compose.viewmodel.koinViewModel
+import org.w3c.dom.HTMLAnchorElement
 
 @Composable
 fun App() {
@@ -33,12 +34,13 @@ fun App() {
         viewModel.events.collect { event ->
             when (event) {
                 is UiEvent.OpenUrl -> window.open(event.url, "_blank")
+                is UiEvent.DownloadResume -> triggerResumeDownload(event.url, event.fileName)
             }
         }
     }
 
     LaunchedEffect(portfolioState.profile.name) {
-        document.title = "${portfolioState.profile.name} | Portfolio"
+        document.title = "${portfolioState.profile.name} | Kotlin Multiplatform & Senior Android Developer"
     }
 
     MaterialTheme(
@@ -80,12 +82,14 @@ fun App() {
                                 ProfileUi(
                                     profile = portfolioState.profile,
                                     mediaPlatforms = portfolioState.mediaPlatforms,
-                                    modifier = Modifier.weight(0.4f).fillMaxHeight(0.7f),
+                                    modifier = Modifier.weight(0.4f).fillMaxHeight(0.75f),
                                     onPlatformClick = { viewModel.launchUrl(it) },
+                                    onDownloadResume = { viewModel.downloadResume() },
                                 )
                                 MainContent(
                                     portfolioState = portfolioState,
                                     onClick = { viewModel.launchUrl(it) },
+                                    onDownloadResume = { viewModel.downloadResume() },
                                     modifier = Modifier.weight(1f),
                                     isLargeScreen = isLargeScreen,
                                     scrollState = sharedScrollState,
@@ -96,6 +100,7 @@ fun App() {
                         MainContent(
                             portfolioState = portfolioState,
                             onClick = { viewModel.launchUrl(it) },
+                            onDownloadResume = { viewModel.downloadResume() },
                             modifier = Modifier.fillMaxSize(),
                             isLargeScreen = isLargeScreen
                         )
@@ -104,4 +109,15 @@ fun App() {
             }
         }
     }
+}
+
+private fun triggerResumeDownload(url: String, fileName: String) {
+    val anchor = document.createElement("a") as HTMLAnchorElement
+    anchor.href = url
+    anchor.download = fileName
+    anchor.target = "_blank"
+    anchor.rel = "noopener"
+    document.body?.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
 }

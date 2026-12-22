@@ -20,6 +20,7 @@ import com.ranjan.myportfolio.presentation.design.DesignSystem
 fun ContactSection(
     contactInfo: ContactInfo,
     onClick: (String) -> Unit = {},
+    onDownloadResume: () -> Unit = {},
     isLargeScreen: Boolean
 ) {
 
@@ -110,6 +111,15 @@ fun ContactSection(
                             )
                         )
                     }
+
+                    // Resume PDF download
+                    add(
+                        ContactMethod(
+                            icon = FeatherIcons.Download,
+                            label = "Resume (PDF)",
+                            action = onDownloadResume
+                        )
+                    )
                 }
 
                 if (isLargeScreen) {

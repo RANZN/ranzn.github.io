@@ -12,7 +12,10 @@ fun main() {
         modules(appModule)
     }
 
-    ComposeViewport(document.body!!) {
+    document.getElementById("loading-splash")?.remove()
+    val root = document.getElementById("compose-app") ?: document.body!!
+
+    ComposeViewport(root) {
         App()
     }
 }
