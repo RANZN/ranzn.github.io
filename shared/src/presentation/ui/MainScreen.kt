@@ -29,6 +29,7 @@ fun MainContent(
     modifier: Modifier = Modifier,
     isLargeScreen: Boolean,
     showEmbeddedProfile: Boolean = !isLargeScreen,
+    showProfileDownloadResume: Boolean = true,
     scrollState: LazyListState = rememberLazyListState()
 ) {
     val socialPlatforms = remember(portfolioState.contactInfo) {
@@ -50,6 +51,7 @@ fun MainContent(
                 profile = portfolioState.profile,
                 mediaPlatforms = socialPlatforms,
                 modifier = Modifier,
+                showDownloadResume = showProfileDownloadResume,
                 onPlatformClick = onClick,
                 onDownloadResume = onDownloadResume,
             )
