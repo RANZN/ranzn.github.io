@@ -1,0 +1,34 @@
+product:
+  type: kmp/lib
+  platforms: [wasmJs]
+
+dependencies:
+  - $compose.runtime: exported
+  - $compose.foundation: exported
+  - $compose.material3: exported
+  - $compose.ui: exported
+  - $compose.components.resources: exported
+  - $compose.preview
+  - $kotlin.serialization.json: exported
+  - $libs.androidx.lifecycle.viewmodel.compose: exported
+  - $libs.androidx.lifecycle.runtime.compose: exported
+  - $libs.kotlinx.collections.immutable: exported
+  - $libs.composeicons.feather: exported
+  - $libs.composeicons.simple.icons: exported
+  - $libs.composeicons.fontawesome
+  - $libs.koin.core: exported
+  - $libs.koin.compose: exported
+  - $libs.koin.compose.viewmodel: exported
+  - $libs.ktor.client.core
+  - $libs.ktor.client.content.negotiation
+  - $libs.ktor.client.logging
+  - $libs.ktor.serialization.kotlinx.json
+
+settings:
+  kotlin:
+    serialization: enabled
+  compose:
+    enabled: true
+    resources:
+      packageName: com.ranjan.myportfolio.resources
+      exposedAccessors: true
