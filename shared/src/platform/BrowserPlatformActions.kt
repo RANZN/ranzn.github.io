@@ -9,7 +9,11 @@ class BrowserPlatformActions : PlatformActions {
 
     override fun openExternalUrl(url: String) {
         if (url.isBlank()) return
-        window.open(url, "_blank")
+        if (url.startsWith("mailto:") || url.startsWith("tel:")) {
+            window.location.href = url
+        } else {
+            window.open(url, "_blank")
+        }
     }
 
     override fun downloadFile(url: String, fileName: String) {

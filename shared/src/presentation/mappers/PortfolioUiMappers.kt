@@ -4,7 +4,10 @@ import com.ranjan.myportfolio.domain.models.ContactInfo
 import com.ranjan.myportfolio.domain.models.NavigationSection
 import com.ranjan.myportfolio.domain.models.SkillCategory
 import com.ranjan.myportfolio.presentation.ui.SocialMediaPlatform
+import compose.icons.FeatherIcons
 import compose.icons.SimpleIcons
+import compose.icons.feathericons.Mail
+import compose.icons.feathericons.Phone
 import compose.icons.simpleicons.Github
 import compose.icons.simpleicons.Linkedin
 import compose.icons.simpleicons.Medium
@@ -49,6 +52,24 @@ fun SkillCategory.toTitleRes(): StringResource = when (this) {
 }
 
 fun ContactInfo.toSocialMediaPlatforms(): PersistentList<SocialMediaPlatform> = buildList {
+    mailtoUri()?.let { uri ->
+        add(
+            SocialMediaPlatform(
+                icon = FeatherIcons.Mail,
+                label = "Email",
+                url = uri
+            )
+        )
+    }
+    telUri()?.let { uri ->
+        add(
+            SocialMediaPlatform(
+                icon = FeatherIcons.Phone,
+                label = "Phone",
+                url = uri
+            )
+        )
+    }
     add(
         SocialMediaPlatform(
             icon = SimpleIcons.Linkedin,

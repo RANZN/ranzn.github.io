@@ -19,6 +19,8 @@ fun SocialMediaButton(
     modifier: Modifier = Modifier
 ) {
     val iconTint = when (label.lowercase()) {
+        "email" -> Color(0xFFD93025)
+        "phone" -> Color(0xFF16A34A)
         "linkedin" -> Color(0xFF0A66C2)
         "github" -> Color(0xFF6E5494)
         "medium" -> Color(0xFF1A8917)

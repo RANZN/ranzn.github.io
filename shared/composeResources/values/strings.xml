@@ -83,6 +83,7 @@
     <string name="contact_headline">Let's work together!</string>
     <string name="contact_subtitle">I'm always interested in new opportunities and exciting projects. Feel free to reach out!</string>
     <string name="contact_email">Email</string>
+    <string name="contact_phone">Phone</string>
     <string name="contact_linkedin">LinkedIn</string>
     <string name="contact_github">GitHub</string>
     <string name="contact_twitter">Twitter</string>
