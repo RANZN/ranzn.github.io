@@ -15,20 +15,19 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Java (required by Kotlin/Gradle)
+      - name: Set up Java (required by Kotlin Toolchain)
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/gradle-build-action@v3
-
       - name: Build WASM App
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+        env:
+          KOTLIN_CLI_NO_WELCOME_BANNER: "1"
+        run: ./kotlin build -v release
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: composeApp/build/dist/wasmJs/productionExecutable
+          publish_dir: build/tasks/_webApp_buildWasmJsAppWasmJsRelease
