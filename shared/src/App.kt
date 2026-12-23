@@ -130,6 +130,13 @@ fun App() {
                     val socialPlatforms = remember(portfolioState.contactInfo) {
                         portfolioState.contactInfo.toSocialMediaPlatforms()
                     }
+                    val isContactVisible by remember {
+                        derivedStateOf {
+                            sharedScrollState.layoutInfo.visibleItemsInfo.any {
+                                it.key == NavigationSection.CONTACT
+                            }
+                        }
+                    }
 
                     if (showSidebar) {
                         Row(modifier = Modifier.fillMaxSize()) {
@@ -168,6 +175,7 @@ fun App() {
                                         modifier = Modifier
                                             .weight(0.38f)
                                             .padding(vertical = DesignSystem.Spacing.lg),
+                                        showDownloadResume = !isContactVisible,
                                         onPlatformClick = { viewModel.launchUrl(it) },
                                         onDownloadResume = { viewModel.downloadResume() },
                                     )
